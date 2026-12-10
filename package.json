@@ -1,0 +1,904 @@
+{
+  "name": "7fa4-oj",
+  "displayName": "7FA4 OJ",
+  "description": "在 VS Code 里完成 7FA4 OJ 的登录、看题、拉题面、本地评测、对拍与提交",
+  "version": "2.4.32",
+  "publisher": "7fa4",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.57.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "7fa4",
+    "oj",
+    "competitive-programming",
+    "vjudge"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:sevenfa4.problems",
+    "onView:sevenfa4.submissions",
+    "onView:sevenfa4.lessons",
+    "onCommand:sevenfa4.login",
+    "onCommand:sevenfa4.loginWithCookie",
+    "onCommand:sevenfa4.logout",
+    "onCommand:sevenfa4.whoami",
+    "onCommand:sevenfa4.statusClick",
+    "onCommand:sevenfa4.searchProblem",
+    "onCommand:sevenfa4.pull",
+    "onCommand:sevenfa4.statement",
+    "onCommand:sevenfa4.submit",
+    "onCommand:sevenfa4.runSamples",
+    "onCommand:sevenfa4.runOneSample",
+    "onCommand:sevenfa4.editSample",
+    "onCommand:sevenfa4.stress",
+    "onCommand:sevenfa4.openProblem",
+    "onCommand:sevenfa4.refreshProblems",
+    "onCommand:sevenfa4.loadMoreSubmissions",
+    "onCommand:sevenfa4.refreshSubmissions",
+    "onCommand:sevenfa4.openSubmission",
+    "onCommand:sevenfa4.editTemplate",
+    "onCommand:sevenfa4.openSettings",
+    "onCommand:sevenfa4.notifications",
+    "onCommand:sevenfa4.planWeb",
+    "onCommand:sevenfa4.chatWeb",
+    "onCommand:sevenfa4.reviewWeb",
+    "onCommand:sevenfa4.sftpMount",
+    "onCommand:sevenfa4.sftpUnmount",
+    "onCommand:sevenfa4.sftpSync",
+    "onCommand:sevenfa4.setXydCookie",
+    "onCommand:sevenfa4.xydLogin",
+    "onCommand:sevenfa4.xydPull",
+    "onCommand:sevenfa4.setVjudgeCookie",
+    "onCommand:sevenfa4.upload",
+    "onCommand:sevenfa4.filterSubmissions",
+    "onCommand:sevenfa4.clearSubmissionFilter",
+    "onCommand:sevenfa4.onlyMySubmissions",
+    "onCommand:sevenfa4.previewMarkdown",
+    "onCommand:sevenfa4.doctor",
+    "onCommand:sevenfa4.listProblems",
+    "onCommand:sevenfa4.templatePractice",
+    "onCommand:sevenfa4.practiceTimer",
+    "onCommand:sevenfa4.skipProblem",
+    "onCommand:sevenfa4.unskipProblems",
+    "onCommand:sevenfa4.checkUpdate",
+    "onCommand:sevenfa4.leaveSeat",
+    "onCommand:sevenfa4.help",
+    "onCommand:sevenfa4.problemHelp"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "sevenfa4.login",
+        "title": "登录",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.loginWithCookie",
+        "title": "用浏览器 Cookie 登录",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.logout",
+        "title": "退出登录",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.whoami",
+        "title": "查看登录状态",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.searchProblem",
+        "title": "按题号/关键字搜题",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.pull",
+        "title": "拉取题目（题面+样例+代码）",
+        "category": "7FA4",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "sevenfa4.statement",
+        "title": "查看题面",
+        "category": "7FA4",
+        "icon": "$(book)"
+      },
+      {
+        "command": "sevenfa4.sendToCph",
+        "title": "发送至 CPH",
+        "category": "7FA4",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "sevenfa4.openUserPage",
+        "title": "打开用户主页",
+        "category": "7FA4",
+        "icon": "$(person)"
+      },
+      {
+        "command": "sevenfa4.deleteProblem",
+        "title": "删除本地题目",
+        "category": "7FA4",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "sevenfa4.toggleHideDone",
+        "title": "隐藏 / 显示已通过和跳过的题目",
+        "category": "7FA4",
+        "icon": "$(eye-closed)"
+      },
+      {
+        "command": "sevenfa4.submit",
+        "title": "提交当前代码",
+        "category": "7FA4",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "sevenfa4.runSamples",
+        "title": "编译并跑样例",
+        "category": "7FA4",
+        "icon": "$(play)"
+      },
+      {
+        "command": "sevenfa4.runOneSample",
+        "title": "只跑一组样例",
+        "category": "7FA4",
+        "icon": "$(debug-start)"
+      },
+      {
+        "command": "sevenfa4.editSample",
+        "title": "添加 / 修改样例",
+        "category": "7FA4",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "sevenfa4.stress",
+        "title": "对拍（正解 vs 暴力）",
+        "category": "7FA4",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "sevenfa4.previewMarkdown",
+        "title": "实时预览 Markdown（带公式）",
+        "category": "7FA4",
+        "icon": "$(markdown)"
+      },
+      {
+        "command": "sevenfa4.openProblem",
+        "title": "打开题目",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.refreshProblems",
+        "title": "刷新题目列表",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.loadMoreSubmissions",
+        "title": "加载更多提交",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.refreshSubmissions",
+        "title": "刷新提交记录",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.refreshRanklist",
+        "title": "刷新榜单",
+        "category": "7FA4",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "sevenfa4.switchRanklist",
+        "title": "切换榜单（进度 / Quiz）",
+        "category": "7FA4",
+        "icon": "$(arrow-swap)"
+      },
+      {
+        "command": "sevenfa4.console",
+        "title": "控制台（界面显示输出）",
+        "category": "7FA4",
+        "icon": "$(output)"
+      },
+      {
+        "command": "sevenfa4.actions",
+        "title": "提交 / 测样例面板",
+        "category": "7FA4",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "sevenfa4.hub",
+        "title": "7FA4 面板（登录 / 题目 / 搜索 / 筛选）",
+        "category": "7FA4",
+        "icon": "$(layout)"
+      },
+      {
+        "command": "sevenfa4.hubProblem",
+        "title": "题目页（独立标签）",
+        "category": "7FA4",
+        "icon": "$(book)"
+      },
+      {
+        "command": "sevenfa4.hubSubmissions",
+        "title": "提交记录页（独立标签）",
+        "category": "7FA4",
+        "icon": "$(history)"
+      },
+      {
+        "command": "sevenfa4.hubSearch",
+        "title": "搜索页（独立标签）",
+        "category": "7FA4",
+        "icon": "$(search)"
+      },
+      {
+        "command": "sevenfa4.hubAccount",
+        "title": "账号页（独立标签）",
+        "category": "7FA4",
+        "icon": "$(account)"
+      },
+      {
+        "command": "sevenfa4.hubCommands",
+        "title": "命令页（独立标签）",
+        "category": "7FA4",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "sevenfa4.http",
+        "title": "原始请求（GET / POST 站点路径）",
+        "category": "7FA4",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "sevenfa4.openSubmission",
+        "title": "打开提交详情",
+        "category": "7FA4",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "sevenfa4.editTemplate",
+        "title": "打开/设置代码模板",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.openSettings",
+        "title": "打开设置",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.notifications",
+        "title": "通知与公告",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.planWeb",
+        "title": "计划（网页）",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.chatWeb",
+        "title": "聊天（网页）",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.reviewWeb",
+        "title": "复盘表（网页）",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.sftpMount",
+        "title": "挂载 SFTP 到工作区 sftp 目录",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.sftpUnmount",
+        "title": "取消 SFTP 挂载",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.sftpSync",
+        "title": "同步 SFTP 到本地 sftp 目录",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.setXydCookie",
+        "title": "保存信友队 Cookie",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.xydLogin",
+        "title": "信友队登录（账号密码）",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.xydPull",
+        "title": "拉取信友队题目（按链接）",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.setVjudgeCookie",
+        "title": "设置 vjudge Cookie（JSESSIONID）",
+        "category": "7FA4"
+      },
+      {
+        "command": "sevenfa4.upload",
+        "title": "上传文件到 5308（SFTPGo）",
+        "category": "7FA4",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "sevenfa4.filterSubmissions",
+        "title": "筛选提交记录",
+        "category": "7FA4",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "sevenfa4.clearSubmissionFilter",
+        "title": "清除提交筛选",
+        "category": "7FA4",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "sevenfa4.onlyMySubmissions",
+        "title": "只看我的提交（再点取消）",
+        "category": "7FA4",
+        "icon": "$(person)"
+      },
+      {
+        "command": "sevenfa4.doctor",
+        "title": "环境自检（编译器/站点/密钥存储/上传服务）",
+        "category": "7FA4",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "sevenfa4.listProblems",
+        "title": "列出题目（章节号 / 列表页路径）",
+        "category": "7FA4",
+        "icon": "$(list-unordered)"
+      },
+      {
+        "command": "sevenfa4.templatePractice",
+        "title": "模板练习（随机 / 按篇 / 按章抽题）",
+        "category": "7FA4",
+        "icon": "$(shuffle)"
+      },
+      {
+        "command": "sevenfa4.practiceTimer",
+        "title": "模板练习计时（查看剩余 / 结束）",
+        "category": "7FA4",
+        "icon": "$(stopwatch)"
+      },
+      {
+        "command": "sevenfa4.skipProblem",
+        "title": "跳过此题（7FA4 站点动作）",
+        "category": "7FA4",
+        "icon": "$(circle-slash)"
+      },
+      {
+        "command": "sevenfa4.unskipProblems",
+        "title": "管理本地隐藏的题目",
+        "category": "7FA4",
+        "icon": "$(history)"
+      },
+      {
+        "command": "sevenfa4.checkUpdate",
+        "title": "检查更新（5308 上的 version.json）",
+        "category": "7FA4",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "sevenfa4.leaveSeat",
+        "title": "离座 / 返回座位",
+        "category": "7FA4",
+        "icon": "$(hourglass)"
+      },
+      {
+        "command": "sevenfa4.help",
+        "title": "使用说明（插件文档）",
+        "category": "7FA4",
+        "icon": "$(question)"
+      },
+      {
+        "command": "sevenfa4.problemHelp",
+        "title": "题解 / 帮助（站点提示）",
+        "category": "7FA4",
+        "icon": "$(lightbulb)"
+      },
+      {
+        "command": "sevenfa4.openLesson",
+        "title": "打开教程 / 播放视频",
+        "category": "7FA4",
+        "icon": "$(play-circle)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "sevenfa4",
+          "title": "7FA4",
+          "icon": "resources/sevenfa4.svg"
+        }
+      ]
+    },
+    "views": {
+      "sevenfa4": [
+        {
+          "id": "sevenfa4.problems",
+          "name": "题目"
+        },
+        {
+          "id": "sevenfa4.lessons",
+          "name": "教程"
+        },
+        {
+          "id": "sevenfa4.ranklist",
+          "name": "榜单"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "sevenfa4.problems",
+        "contents": "还没有登录 7FA4。\n[登录](command:sevenfa4.login)\n[用浏览器 Cookie 登录](command:sevenfa4.loginWithCookie)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "sevenfa4.hub",
+          "when": "view == sevenfa4.problems",
+          "group": "navigation@0"
+        },
+        {
+          "command": "sevenfa4.refreshProblems",
+          "when": "view == sevenfa4.problems",
+          "group": "navigation"
+        },
+        {
+          "command": "sevenfa4.searchProblem",
+          "when": "view == sevenfa4.problems",
+          "group": "navigation"
+        },
+        {
+          "command": "sevenfa4.listProblems",
+          "when": "view == sevenfa4.problems",
+          "group": "navigation@3"
+        },
+        {
+          "command": "sevenfa4.unskipProblems",
+          "when": "view == sevenfa4.problems",
+          "group": "navigation@4"
+        },
+        {
+          "command": "sevenfa4.leaveSeat",
+          "when": "view == sevenfa4.problems",
+          "group": "navigation@5"
+        },
+        {
+          "command": "sevenfa4.toggleHideDone",
+          "when": "view == sevenfa4.problems",
+          "group": "navigation@6"
+        },
+        {
+          "command": "sevenfa4.help",
+          "when": "view == sevenfa4.problems",
+          "group": "navigation@6"
+        },
+        {
+          "command": "sevenfa4.problemHelp",
+          "when": "view == sevenfa4.problems && viewItem == problem",
+          "group": "sevenfa4@4"
+        },
+        {
+          "command": "sevenfa4.refreshSubmissions",
+          "when": "view == sevenfa4.submissions",
+          "group": "navigation@1"
+        },
+        {
+          "command": "sevenfa4.refreshRanklist",
+          "when": "view == sevenfa4.ranklist",
+          "group": "navigation@1"
+        },
+        {
+          "command": "sevenfa4.switchRanklist",
+          "when": "view == sevenfa4.ranklist",
+          "group": "navigation@2"
+        },
+        {
+          "command": "sevenfa4.filterSubmissions",
+          "when": "view == sevenfa4.submissions",
+          "group": "navigation@2"
+        },
+        {
+          "command": "sevenfa4.onlyMySubmissions",
+          "when": "view == sevenfa4.submissions",
+          "group": "navigation@3"
+        },
+        {
+          "command": "sevenfa4.clearSubmissionFilter",
+          "when": "view == sevenfa4.submissions",
+          "group": "navigation@4"
+        },
+        {
+          "command": "sevenfa4.upload",
+          "when": "view == sevenfa4.submissions",
+          "group": "7fa4@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "sevenfa4.pull",
+          "when": "view == sevenfa4.problems && viewItem == problem",
+          "group": "inline@1"
+        },
+        {
+          "command": "sevenfa4.statement",
+          "when": "view == sevenfa4.problems && viewItem == problem",
+          "group": "inline@2"
+        },
+        {
+          "command": "sevenfa4.sendToCph",
+          "when": "view == sevenfa4.problems && viewItem == problem",
+          "group": "inline@3"
+        },
+        {
+          "command": "sevenfa4.pull",
+          "when": "view == sevenfa4.problems && viewItem == problem",
+          "group": "sevenfa4@1"
+        },
+        {
+          "command": "sevenfa4.statement",
+          "when": "view == sevenfa4.problems && viewItem == problem",
+          "group": "sevenfa4@2"
+        },
+        {
+          "command": "sevenfa4.skipProblem",
+          "when": "view == sevenfa4.problems && viewItem == problem",
+          "group": "sevenfa4@3"
+        },
+        {
+          "command": "sevenfa4.sendToCph",
+          "when": "view == sevenfa4.problems && viewItem == problem",
+          "group": "sevenfa4@4"
+        },
+        {
+          "command": "sevenfa4.deleteProblem",
+          "when": "view == sevenfa4.problems && viewItem == problem",
+          "group": "sevenfa4@5"
+        },
+        {
+          "command": "sevenfa4.openSubmission",
+          "when": "view == sevenfa4.submissions && viewItem == submission",
+          "group": "inline@1"
+        },
+        {
+          "command": "sevenfa4.openSubmission",
+          "when": "view == sevenfa4.submissions && viewItem == submission",
+          "group": "sevenfa4@1"
+        },
+        {
+          "command": "sevenfa4.openUserPage",
+          "when": "view == sevenfa4.submissions && viewItem == submission",
+          "group": "sevenfa4@2"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "sevenfa4.runSamples",
+          "when": "resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx",
+          "group": "navigation@1"
+        },
+        {
+          "command": "sevenfa4.submit",
+          "when": "resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx",
+          "group": "navigation@2"
+        },
+        {
+          "command": "sevenfa4.stress",
+          "when": "resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx",
+          "group": "navigation@3"
+        },
+        {
+          "command": "sevenfa4.problemHelp",
+          "when": "resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx",
+          "group": "navigation@4"
+        },
+        {
+          "command": "sevenfa4.editSample",
+          "when": "resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx",
+          "group": "navigation@5"
+        },
+        {
+          "command": "sevenfa4.previewMarkdown",
+          "when": "resourceExtname == .md || resourceExtname == .markdown",
+          "group": "navigation@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "sevenfa4.submit",
+          "when": "resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx",
+          "group": "sevenfa4@1"
+        },
+        {
+          "command": "sevenfa4.runSamples",
+          "when": "resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx",
+          "group": "sevenfa4@2"
+        },
+        {
+          "command": "sevenfa4.stress",
+          "when": "resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx",
+          "group": "sevenfa4@3"
+        },
+        {
+          "command": "sevenfa4.previewMarkdown",
+          "when": "resourceExtname == .md || resourceExtname == .markdown",
+          "group": "sevenfa4@4"
+        },
+        {
+          "command": "sevenfa4.problemHelp",
+          "when": "resourceExtname == .cpp || resourceExtname == .cc || resourceExtname == .cxx",
+          "group": "sevenfa4@6"
+        },
+        {
+          "command": "sevenfa4.upload",
+          "when": "resourceScheme == file",
+          "group": "sevenfa4@7"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "sevenfa4.runOneSample",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "7FA4",
+      "properties": {
+        "sevenfa4.host": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "jx",
+            "in"
+          ],
+          "default": "auto",
+          "markdownDescription": "站点：`jx` 走公网、`in` 走校内网，`auto` 自动探测可用的那个。"
+        },
+        "sevenfa4.port": {
+          "type": "number",
+          "default": 8888,
+          "description": "站点端口。"
+        },
+        "sevenfa4.language": {
+          "type": "string",
+          "default": "cpp17",
+          "description": "默认提交语言（如 cpp17、cpp14）。"
+        },
+        "sevenfa4.template": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "代码模板文件路径（相对工作区或绝对路径）。留空用内置模板。支持 `{{id}} {{no}} {{title}} {{short}} {{url}} {{date}} {{infile}} {{outfile}} {{io_mode}} {{freopen}}`。"
+        },
+        "sevenfa4.problemDir": {
+          "type": "string",
+          "default": "problems",
+          "markdownDescription": "题目根目录（相对工作区或绝对路径），`pull` 下来的题面/样例/代码放在这里。"
+        },
+        "sevenfa4.compiler": {
+          "type": "string",
+          "default": "g++",
+          "description": "C++ 编译器命令。"
+        },
+        "sevenfa4.std": {
+          "type": "string",
+          "default": "c++17",
+          "description": "编译使用的 -std 值。"
+        },
+        "sevenfa4.timeLimit": {
+          "type": "number",
+          "default": 5,
+          "description": "本地运行/对拍时单次运行的秒数上限。",
+          "markdownDescription": "本地跑样例/对拍的时限（秒）。题目 meta.json 里带时限时**以题目为准**（例如题面写 1000 ms 就按 1s 判 TLE），这里只是没有题目时限时的兜底。"
+        },
+        "sevenfa4.stressTimes": {
+          "type": "number",
+          "default": 200,
+          "description": "对拍默认轮数。"
+        },
+        "sevenfa4.vjudgeCookie": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "vjudge 会话 Cookie（`JSESSIONID=...`），拉外站题题面用。"
+        },
+        "sevenfa4.vjudgeSubmitVia": {
+          "type": "string",
+          "enum": [
+            "7fa4",
+            "vjudge",
+            "origin",
+            "none"
+          ],
+          "enumDescriptions": [
+            "走 7FA4 站点代理提交（可能需要验证码，AC 后自动同步）",
+            "打开 vjudge 的提交页，直接提交到 vjudge",
+            "打开题目原站页面提交",
+            "不提交，只提示去网页"
+          ],
+          "default": "7fa4",
+          "markdownDescription": "外站题提交方式：`7fa4` 代理 / `vjudge` 直接去 vjudge 提交 / `origin` 回原站提交 / `none` 只提示。"
+        },
+        "sevenfa4.autoRefreshSubmissions": {
+          "type": "boolean",
+          "default": true,
+          "description": "提交后自动刷新提交记录视图并跟进评测状态。"
+        },
+        "sevenfa4.sftpgoHost": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "上传服务（SFTPGo）的主机，留空则跟随当前 7FA4 站点。"
+        },
+        "sevenfa4.sftpgoPort": {
+          "type": "number",
+          "default": 5308,
+          "markdownDescription": "SFTPGo 的 Web 端口（默认 `5308`；SFTP 端口 `5307` 不用）。"
+        },
+        "sevenfa4.sftpgoUser": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "SFTPGo 用户名（通常和 SFTP 账号一致）。"
+        },
+        "sevenfa4.uploadDir": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "上传时的默认远程目录，留空 = SFTP 用户根目录（`/`）。"
+        },
+        "sevenfa4.problemPath": {
+          "type": "string",
+          "default": "{pid}_{short}",
+          "markdownDescription": "拉题时题目目录名，支持 `{pid}` / `{short}` 占位符和子目录（如 `{pid}/{short}`）。改名前请先拉取一次题目，已有目录可通过 meta.json 识别。"
+        },
+        "sevenfa4.sourceName": {
+          "type": "string",
+          "default": "{short}.cpp",
+          "markdownDescription": "拉题时生成的代码文件名，支持 `{pid}` / `{short}` 占位符。"
+        },
+        "sevenfa4.sampleRunner": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "自定义样例测试器命令，退出码 0 视为通过。占位符：`{exe}`、`{input}`、`{expected}`、`{output}`、`{checker}`、`{folder}`。留空使用内置逐行比较（SPJ 题可用 checker.cpp）。"
+        },
+        "sevenfa4.practiceMinutes": {
+          "type": "number",
+          "default": 300,
+          "minimum": 1,
+          "markdownDescription": "模板练习抽题后的计时时长（分钟），默认 300（和站点原版的 5 小时一致）。"
+        },
+        "sevenfa4.hideDoneProblems": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "题目列表里隐藏「已通过 + 已跳过」的题目。也可以点题目视图标题栏的眼睛按钮一键切换。"
+        },
+        "sevenfa4.lockOnLeaveSeat": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "离座时把可见编辑器设为只读，返回座位后恢复。VS Code 没有全局锁屏 API，这只是尽力而为的防误用措施。"
+        },
+        "sevenfa4.rememberPassword": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "登录成功后把密码记进 SecretStorage，返回座位时不用再输。关掉后任何密码都不保存。"
+        },
+        "sevenfa4.autoUpdate": {
+          "type": "string",
+          "enum": [
+            "off",
+            "check",
+            "install"
+          ],
+          "enumDescriptions": [
+            "不检查更新",
+            "启动 5 秒后检查，有新版本时询问",
+            "启动 5 秒后检查，有新版本直接下载安装"
+          ],
+          "default": "install",
+          "markdownDescription": "自动更新：从 `sevenfa4.updateUrl` 读取 `version.json`，和当前版本比较。`install` 会直接覆盖安装并提示重新加载窗口。"
+        },
+        "sevenfa4.sftpAutoMount": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "窗口打开时自动准备 SFTP：优先后台跑 `rclone mount` 挂到工作区下的 `sftp` 目录；没装 rclone/WinFsp 时把远端同步成**真实文件**（可用系统资源管理器），也可用命令「同步 SFTP 到本地 sftp 目录」手动刷新。"
+        },
+        "sevenfa4.sftpMountMode": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "rclone",
+            "mirror",
+            "virtual"
+          ],
+          "enumDescriptions": [
+            "有 rclone 就用它挂载；没有就把远端同步成真实文件（资源管理器、其他程序都能直接用）",
+            "只用 rclone 挂载（没装就报错）",
+            "把远端同步成真实文件（不依赖 rclone / WinFsp，文件真的在磁盘上）",
+            "只用内置虚拟文件系统（不落盘，侧边栏会多一个工作区文件夹）"
+          ],
+          "default": "auto",
+          "markdownDescription": "SFTP 的呈现方式。机器上不一定有 `rclone`，默认 `auto` 会在「rclone 挂载」和「同步成真实文件」之间自动选。"
+        },
+        "sevenfa4.sftpMirrorMaxFileMB": {
+          "type": "number",
+          "default": 8,
+          "minimum": 0,
+          "markdownDescription": "同步成真实文件时的单文件大小上限（MB），超过就跳过，避免把大附件拖下来。"
+        },
+        "sevenfa4.sftpMirrorMaxTotalMB": {
+          "type": "number",
+          "default": 128,
+          "minimum": 0,
+          "markdownDescription": "同步成真实文件时的总量上限（MB），用完就停，剩下的下次再同步。"
+        },
+        "sevenfa4.sftpMirrorIntervalMinutes": {
+          "type": "number",
+          "default": 30,
+          "minimum": 0,
+          "markdownDescription": "自动同步的最小间隔（分钟）：离上次不足这么久就跳过；`0` = 每次启动都同步。手动「同步 SFTP」不受限制。"
+        },
+        "sevenfa4.sftpMountDir": {
+          "type": "string",
+          "default": "sftp",
+          "markdownDescription": "`rclone` 模式的本地挂载点：相对路径按第一个工作区解析（默认 `sftp`，也就是 `<工作区>/sftp`）；填绝对路径则原样使用。"
+        },
+        "sevenfa4.sftpMountPath": {
+          "type": "string",
+          "default": "/",
+          "markdownDescription": "挂载的远端路径。`/`（默认）= SFTP 用户根目录，能看到全部目录；也可以填具体子目录。"
+        },
+        "sevenfa4.rclonePath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "rclone 可执行文件路径，留空则用 PATH 里的 `rclone`。Windows 上还需要装 WinFsp（`rclone mount` 依赖它）。"
+        },
+        "sevenfa4.cphPort": {
+          "type": "number",
+          "default": 27121,
+          "minimum": 1,
+          "maximum": 65535,
+          "markdownDescription": "「发送至 CPH」的目标端口。CPH-NG 默认 **27121**；老版 CP Editor 是 10043，换了就用这里改。"
+        },
+        "sevenfa4.updateIntervalHours": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "markdownDescription": "自动检查更新的最短间隔（小时）。`0`（默认）= 每次启动 5 秒后都检查，和以前一样；填 `1`、`6` 等表示这么多小时内最多查一次。"
+        },
+        "sevenfa4.updateUrl": {
+          "type": "string",
+          "default": "http://localhost:9080",
+          "markdownDescription": "更新源地址（静态文件服务），需要能取到 `version.json` 和 vsix。默认 `http://localhost:9080`。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package --no-dependencies",
+    "vsix": "node tools/make-vsix.js",
+    "deploy": "node tools/publish.js",
+    "check:1.57": "tsc -p tsconfig.check.json"
+  },
+  "devDependencies": {
+    "@types/node": "^14.17.0",
+    "@types/vscode": "^1.57.0",
+    "typescript": "^5.5.0"
+  }
+}

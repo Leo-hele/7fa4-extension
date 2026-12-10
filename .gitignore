@@ -1,0 +1,8 @@
+node_modules/
+out/
+.tmp-types/
+*.vsix
+*.zip
+problems/
+stress/
+.vscode-test/
