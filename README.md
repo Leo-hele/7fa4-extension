@@ -3,6 +3,18 @@
 把 `7fa4_terminal.py`（命令行客户端）的主要功能搬进 VS Code：登录、看题、拉题面、本地跑样例、对拍、提交并跟进评测。
 所有网络请求都在扩展内直接用 Node 的 `https` 完成，不依赖 Python，也不需要 `requests`。
 
+仓库：<https://github.com/Leo-hele/7fa4-extension> · 问题反馈：<https://github.com/Leo-hele/7fa4-extension/issues>
+
+从源码构建：
+
+```bash
+npm install
+npm run compile
+node tools/make-vsix.js      # 产出 7fa4-extensions.vsix
+```
+
+也可以在 VS Code 里「扩展 → … → 从 VSIX 安装」，或 `code --install-extension 7fa4-extensions.vsix`。
+
 ## 功能对照
 
 | CLI 命令 | 插件里的入口 |
