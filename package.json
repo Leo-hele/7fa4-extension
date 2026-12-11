@@ -2,7 +2,7 @@
   "name": "7fa4-oj",
   "displayName": "7FA4 OJ",
   "description": "在 VS Code 里完成 7FA4 OJ 的登录、看题、拉题面、本地评测、对拍与提交",
-  "version": "2.4.36",
+  "version": "2.4.37",
   "publisher": "7fa4",
   "license": "MIT",
   "repository": {
@@ -268,12 +268,6 @@
         "title": "设置编译参数",
         "category": "7FA4",
         "icon": "$(gear)"
-      },
-      {
-        "command": "sevenfa4.feedback",
-        "title": "处理意见箱（勾选已处理的并删除）",
-        "category": "7FA4",
-        "icon": "$(comment-discussion)"
       },
       {
         "command": "sevenfa4.openSubmission",
@@ -716,11 +710,6 @@
           "type": "string",
           "default": "g++",
           "description": "C++ 编译器命令。"
-        },
-        "sevenfa4.feedbackFile": {
-          "type": "string",
-          "default": "",
-          "markdownDescription": "意见箱文件路径（默认自动找 `F:\\share\\feedback.jsonl`）。命令「处理意见箱」会读取它，勾掉已处理的条目后写回。"
         },
         "sevenfa4.compileArgs": {
           "type": "string",

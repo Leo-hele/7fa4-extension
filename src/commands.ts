@@ -694,11 +694,13 @@ async function fetchStatement(
   }
 
   // vjudge 没拿到（或没配 Cookie）时，退回本站渲染好的题面，别让面板空着
+  log(deps, `[题面] markdown 源码 ${markdown.trim().length} 字符`);
   if (!markdown.trim()) {
     try {
       const html = await client.problemHtml(pid);
       markdown = client.renderedStatement(html);
       source = '渲染后的 HTML';
+      log(deps, `[题面] 渲染后的 HTML 提取出 ${markdown.trim().length} 字符`);
     } catch (error) {
       log(deps, `[题面] 退回 markdown 源码（${messageOf(error)}）`);
     }
@@ -708,7 +710,12 @@ async function fetchStatement(
     notice = `外站来源 ${meta.foreign}（本站有题面数据）`;
   }
   if (!markdown.trim()) {
-    notice = notice || '该题暂无题面';
+    // 外站题在 7FA4 上可能只存了链接（比如 pid=74331 这类），站点正文是空的
+    notice = meta.foreign
+      ? `这道外站题（${meta.foreign}）在 7FA4 上没有正文，题面只能到原站看：${meta.url || '（无链接）'}。`
+        + (isVjudgeForeign(meta.foreign) ? ' 也可以先「7FA4: 设置 vjudge Cookie」，插件会去 vjudge 抓原文。' : '')
+      : (notice || '该题暂无题面');
+    log(deps, `[题面] 正文为空，外站来源=${meta.foreign || '无'}`);
   }
   log(deps, `[题面] 来源：${source}`);
   return { markdown, notice };
@@ -1972,57 +1979,6 @@ function findStressFile(folder: string, kind: 'brute' | 'gen', exclude: string[]
     }
   }
   return undefined;
-}
-
-/** 意见箱：读 feedback.jsonl，勾选已处理的从文件里删掉。 */
-export async function cmdFeedback(deps: CommandDeps): Promise<void> {
-  const cfg = vscode.workspace.getConfiguration('sevenfa4');
-  let file = String(cfg.get('feedbackFile') || '').trim();
-  if (!file) {
-    const guess = process.platform === 'win32' ? 'F:\\share\\feedback.jsonl' : '';
-    if (guess && fs.existsSync(guess)) {
-      file = guess;
-    }
-  }
-  if (!file || !fs.existsSync(file)) {
-    const picked = await vscode.window.showOpenDialog({
-      filters: { 'feedback.jsonl': ['jsonl', 'json'] },
-      openLabel: '选择 feedback.jsonl',
-    });
-    if (!picked?.length) {
-      vscode.window.showWarningMessage('没找到意见文件，可在设置 sevenfa4.feedbackFile 里指定路径。');
-      return;
-    }
-    file = picked[0].fsPath;
-    await cfg.update('feedbackFile', file, vscode.ConfigurationTarget.Global);
-  }
-  const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/).filter((line) => line.trim());
-  if (!lines.length) {
-    vscode.window.showInformationMessage('意见箱是空的。');
-    return;
-  }
-  const items = lines.map((line) => {
-    try {
-      const item = JSON.parse(line) as { time?: string; text?: string };
-      return { label: String(item.text || line).slice(0, 120), description: String(item.time || ''), line };
-    } catch {
-      return { label: line.slice(0, 120), description: '', line };
-    }
-  });
-  const picked = await vscode.window.showQuickPick(items, {
-    canPickMany: true,
-    placeHolder: `勾选已处理完的意见（共 ${lines.length} 条），确定后从文件里删掉`,
-    matchOnDescription: true,
-    ignoreFocusOut: true,
-  });
-  if (!picked?.length) {
-    return;
-  }
-  const drop = new Set(picked.map((item) => item.line));
-  const left = lines.filter((line) => !drop.has(line));
-  fs.writeFileSync(file, left.length ? `${left.join('\n')}\n` : '', 'utf8');
-  log(deps, `[意见箱] 删除 ${picked.length} 条，剩 ${left.length} 条（${file}）`);
-  vscode.window.showInformationMessage(`已删除 ${picked.length} 条已处理意见，还剩 ${left.length} 条。`);
 }
 
 /** 设置编译参数（不再有固定 -std=）。 */
