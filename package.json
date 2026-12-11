@@ -2,7 +2,7 @@
   "name": "7fa4-oj",
   "displayName": "7FA4 OJ",
   "description": "在 VS Code 里完成 7FA4 OJ 的登录、看题、拉题面、本地评测、对拍与提交",
-  "version": "2.4.33",
+  "version": "2.4.34",
   "publisher": "7fa4",
   "license": "MIT",
   "repository": {
@@ -262,6 +262,12 @@
         "title": "原始请求（GET / POST 站点路径）",
         "category": "7FA4",
         "icon": "$(globe)"
+      },
+      {
+        "command": "sevenfa4.compileArgs",
+        "title": "设置编译参数",
+        "category": "7FA4",
+        "icon": "$(gear)"
       },
       {
         "command": "sevenfa4.openSubmission",
@@ -705,10 +711,10 @@
           "default": "g++",
           "description": "C++ 编译器命令。"
         },
-        "sevenfa4.std": {
+        "sevenfa4.compileArgs": {
           "type": "string",
-          "default": "c++17",
-          "description": "编译使用的 -std 值。"
+          "default": "-O2 -pipe",
+          "markdownDescription": "编译参数，原样拼在源码文件名之前（空格分隔）。不再强制 `-std=`，需要就自己写，例如 `-std=c++20 -O2 -pipe -DDEBUG`。"
         },
         "sevenfa4.timeLimit": {
           "type": "number",
@@ -821,8 +827,8 @@
         },
         "sevenfa4.sftpAutoMount": {
           "type": "boolean",
-          "default": true,
-          "markdownDescription": "窗口打开时自动准备 SFTP：优先后台跑 `rclone mount` 挂到工作区下的 `sftp` 目录；没装 rclone/WinFsp 时把远端同步成**真实文件**（可用系统资源管理器），也可用命令「同步 SFTP 到本地 sftp 目录」手动刷新。"
+          "default": false,
+          "markdownDescription": "窗口打开时自动准备 SFTP：优先后台跑 `rclone mount` 挂到工作区下的 `sftp` 目录；没装 rclone/WinFsp 时把远端同步成**真实文件**（可用系统资源管理器）。默认关闭，需要时手动运行命令「挂载 SFTP」即可。"
         },
         "sevenfa4.sftpMountMode": {
           "type": "string",

@@ -64,17 +64,23 @@ function loadLocalTests(dir: string): CphTest[] {
     return [];
   }
   const tests: CphTest[] = [];
-  for (const name of fs.readdirSync(samplesDir)) {
-    const match = /^sample(\d+)\.in$/i.exec(name);
+  // 本地样例实际叫 1.in / 1.ans（拉题后就是这样），以前只认 sampleN.in 会一组都发不过去
+  for (const name of fs.readdirSync(samplesDir).sort()) {
+    const match = /^(?:sample)?(\d+)\.in$/i.exec(name);
     if (!match) {
       continue;
     }
-    const inputPath = path.join(samplesDir, name);
-    const outputPath = path.join(samplesDir, `sample${match[1]}.out`);
-    tests.push({
-      input: fs.existsSync(inputPath) ? fs.readFileSync(inputPath, 'utf8') : '',
-      output: fs.existsSync(outputPath) ? fs.readFileSync(outputPath, 'utf8') : '',
-    });
+    const stem = name.replace(/\.in$/i, '');
+    const readAny = (...exts: string[]): string => {
+      for (const ext of exts) {
+        const file = path.join(samplesDir, stem + ext);
+        if (fs.existsSync(file)) {
+          return fs.readFileSync(file, 'utf8');
+        }
+      }
+      return '';
+    };
+    tests.push({ input: readAny('.in'), output: readAny('.ans', '.out', '.exp') });
   }
   return tests;
 }

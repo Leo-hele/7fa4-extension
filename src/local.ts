@@ -215,7 +215,17 @@ export class ProblemWorkspace {
         return Number.MAX_SAFE_INTEGER;
       }
     };
-    return files.sort((a, b) => born(a) - born(b))[0];
+    // 没有 meta.cpp 时：先按题号/简称找主代码，再排除 gen/brute/checker 这类辅助文件
+    const short = String(meta.short || '').trim().toLowerCase();
+    if (short) {
+      const hit = files.find((file) => path.basename(file).toLowerCase().startsWith(short));
+      if (hit) {
+        return hit;
+      }
+    }
+    const helpers = /(^|[\\/])(gen|maker|rand|brute|baoli|bf|checker|spj|judge)[^\\/]*$/i;
+    const main = files.filter((file) => !helpers.test(file));
+    return (main.length ? main : files).sort((a, b) => born(a) - born(b))[0];
   }
 
   /** 扫描 samples/，相同输入只保留一份。 */
@@ -302,7 +312,9 @@ export class ProblemWorkspace {
 
   async compile(source: string, exe: string, signal?: AbortSignal): Promise<{ ok: boolean; log: string }> {
     const cfg = settings();
-    const args = [`-std=${cfg.std}`, '-O2', '-pipe', source, '-o', exe];
+    // 编译参数完全由设置决定（默认 -O2 -pipe），想开什么标准自己写在 compileArgs 里
+    const extra = cfg.compileArgs.split(/\s+/).filter(Boolean);
+    const args = [...extra, source, '-o', exe];
     try {
       fs.mkdirSync(path.dirname(exe), { recursive: true });
     } catch {

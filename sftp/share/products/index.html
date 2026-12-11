@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>产品下载 - Leo_hele</title>
+    <link rel="icon" href="../icon.png">
+    <link rel="stylesheet" href="/site.css">
+    <style>
+        .wrap { max-width: 900px; margin: 0 auto; padding: 34px 20px 64px; }
+
+        .page-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 6px;
+            font-size: 26px;
+            font-weight: 600;
+            background: linear-gradient(92deg, #eef4ff, #9cc4ff 55%, #c9aaff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: riseIn 0.5s var(--ease) both;
+        }
+
+        .page-title img { width: 24px; height: 24px; border-radius: 6px; }
+
+        .sub { color: var(--muted); font-size: 13px; margin: 0 0 22px; animation: riseIn 0.5s var(--ease) 0.05s both; }
+
+        .card { margin-bottom: 14px; }
+        .card:nth-child(1) { animation-delay: 0.10s; }
+        .card:nth-child(2) { animation-delay: 0.16s; }
+        .card:nth-child(3) { animation-delay: 0.22s; }
+        .card:nth-child(4) { animation-delay: 0.28s; }
+        .card:nth-child(5) { animation-delay: 0.34s; }
+        .card:nth-child(6) { animation-delay: 0.40s; }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #cfe0ff;
+            background: linear-gradient(135deg, rgba(106, 168, 255, 0.32), rgba(169, 139, 255, 0.22));
+            border: 1px solid rgba(106, 168, 255, 0.35);
+        }
+
+        .name { font-size: 17px; color: #e0e0e0; font-weight: 600; }
+        a.name:link, a.name:visited { color: #e0e0e0; }
+        a.name:hover { color: #9cc4ff; text-decoration: none; }
+
+        .desc { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+        .kv { font-size: 13px; color: var(--muted); margin: 2px 0; }
+        .kv b { color: #cfd8e6; font-weight: 500; }
+
+        .back { margin-top: 36px; font-size: 13px; animation: riseIn 0.5s var(--ease) 0.45s both; }
+
+        @media (max-width: 600px) {
+            .wrap { padding: 24px 14px 48px; }
+            .card { padding: 18px; }
+            .page-title { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1 class="page-title"><img src="../icon.png" alt="">产品下载</h1>
+    <p class="sub">名称、简介、版本、安装方式全部读取自 <code>version.json</code>，下载到的都是最新构建。</p>
+
+    <div id="products"><p class="hint">正在读取 version.json…</p></div>
+
+    <p class="back"><a href="../">← 返回首页</a></p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+    // 名称 / 简介 / 安装方式全部来自 version.json（name、description、install 字段）
+    const productsEl = document.getElementById('products');
+
+    function fmtSize(bytes) {
+        const n = Number(bytes);
+        if (!isFinite(n) || n <= 0) return '未知';
+        const units = ['B', 'KB', 'MB', 'GB'];
+        let i = 0;
+        let v = n;
+        while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
+        return (i === 0 ? v : v.toFixed(1)) + ' ' + units[i];
+    }
+
+    function fmtTime(iso) {
+        if (!iso) return '未知';
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return String(iso);
+        const p = (x) => String(x).padStart(2, '0');
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' +
+            p(d.getHours()) + ':' + p(d.getMinutes());
+    }
+
+    function toast(text) {
+        const el = document.getElementById('toast');
+        el.textContent = text;
+        el.classList.add('show');
+        clearTimeout(toast.timer);
+        toast.timer = setTimeout(() => el.classList.remove('show'), 1400);
+    }
+
+    function copyText(text) {
+        const fallback = () => {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            let ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            ta.remove();
+            toast(ok ? '已复制' : '复制失败，请手动选择');
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(() => toast('已复制'), fallback);
+        } else {
+            fallback();
+        }
+    }
+
+    function el(tag, cls, text) {
+        const node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text != null) node.textContent = text;
+        return node;
+    }
+
+    // 用 HEAD 探测文件是否存在，顺便拿到真实大小
+    async function probe(file) {
+        try {
+            const res = await fetch('../' + file, { method: 'HEAD', cache: 'no-store' });
+            if (!res.ok) return { ok: false };
+            const len = Number(res.headers.get('content-length') || 0);
+            return { ok: true, size: len };
+        } catch (e) {
+            return { ok: false };
+        }
+    }
+
+    function renderProduct(key, info, exists) {
+        const card = el('div', 'card');
+
+        const head = el('div', 'card-head');
+        const label = String(info.name || key).trim();
+        head.appendChild(el('div', 'logo', label.charAt(0).toUpperCase() || '?'));
+
+        const name = el('a', 'name', label);
+        name.href = './' + encodeURIComponent(key) + '/';
+        head.appendChild(name);
+        head.appendChild(el('span', 'badge', 'v' + (info.version || '?')));
+        if (!exists) head.appendChild(el('span', 'badge warn', '文件缺失'));
+        card.appendChild(head);
+
+        if (info.description) card.appendChild(el('p', 'desc', info.description));
+
+        const row1 = el('div', 'kv');
+        row1.innerHTML = '构建时间：<b>' + fmtTime(info.builtAt) + '</b>';
+        card.appendChild(row1);
+
+        const sizeText = info.size ? fmtSize(info.size) : '未知';
+        const row2 = el('div', 'kv');
+        row2.innerHTML = '文件大小：<b>' + sizeText + '</b> ｜ 文件：<code>' + (info.file || '') + '</code>';
+        card.appendChild(row2);
+
+        if (info.sha256) {
+            const row3 = el('div', 'kv');
+            row3.appendChild(document.createTextNode('SHA-256：'));
+            const sha = el('span', 'sha', info.sha256);
+            sha.title = '点击复制';
+            sha.addEventListener('click', () => copyText(info.sha256));
+            row3.appendChild(sha);
+            card.appendChild(row3);
+        }
+
+        const actions = el('div', 'actions');
+        const dl = el('a', 'btn primary', '下载 ' + (info.file || ''));
+        dl.href = '../' + info.file;
+        dl.setAttribute('download', '');
+        actions.appendChild(dl);
+
+        const detail = el('a', 'btn', '产品介绍');
+        detail.href = './' + encodeURIComponent(key) + '/';
+        actions.appendChild(detail);
+
+        if (info.sha256) {
+            const cp = el('button', 'btn', '复制 SHA-256');
+            cp.type = 'button';
+            cp.addEventListener('click', () => copyText(info.sha256));
+            actions.appendChild(cp);
+        }
+        card.appendChild(actions);
+
+        if (info.install) {
+            const box = el('div', 'install');
+            box.appendChild(el('code', null, info.install));
+            card.appendChild(box);
+        }
+        return card;
+    }
+
+    async function loadProducts() {
+        let data;
+        try {
+            const res = await fetch('../version.json', { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            data = await res.json();
+        } catch (e) {
+            productsEl.innerHTML = '';
+            productsEl.appendChild(el('p', 'err', '读取 version.json 失败：' + e.message));
+            return;
+        }
+
+        const keys = Object.keys(data || {});
+        if (!keys.length) {
+            productsEl.innerHTML = '';
+            productsEl.appendChild(el('p', 'hint', 'version.json 里还没有产品。'));
+            return;
+        }
+
+        const probes = await Promise.all(keys.map((k) => probe(data[k] && data[k].file)));
+        productsEl.innerHTML = '';
+        keys.forEach((key, i) => {
+            productsEl.appendChild(renderProduct(key, data[key] || {}, probes[i].ok));
+        });
+    }
+
+    loadProducts();
+</script>
+</body>
+</html>

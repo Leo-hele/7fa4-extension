@@ -1,0 +1,2 @@
+clear
+g++ -O2 -std=c++17 -Wall -Wextra -g -fsanitize=undefined,address $1.cpp -o $1.o -I./include

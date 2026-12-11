@@ -269,7 +269,9 @@ export function registerSftpMount(
     }),
   );
 
-  if (cfg().get('sftpAutoMount') !== false) {
+  // 默认不再自动挂载（用户要求）：只有 sevenfa4.sftpAutoMount 显式为 true 才在窗口打开时挂。
+  // 手动入口「挂载 SFTP」随时可用。
+  if (cfg().get('sftpAutoMount') === true) {
     void mountSftp(deps, { interactive: false }).catch((error) => {
       log(`[SFTP] 自动挂载失败：${message(error)}`);
     });

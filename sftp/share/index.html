@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Leo_hele 的个人主页：产品下载、竞赛插件、学习资料、PPT 快速跳转与意见反馈。">
+    <meta name="theme-color" content="#07090d">
+    <link rel="icon" href="/icon.png">
+    <title>Leo_hele · 个人主页与资源下载</title>
+    <link rel="stylesheet" href="/site.css">
+    <style>
+        .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 20px 64px; }
+
+        .hero {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 28px 30px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(32, 45, 68, 0.6), rgba(19, 24, 33, 0.55));
+            overflow: hidden;
+            animation: riseIn 0.6s var(--ease) both;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: -60px;
+            top: -80px;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(106, 168, 255, 0.22), transparent 68%);
+            pointer-events: none;
+        }
+
+        .avatar-wrap { position: relative; flex: 0 0 auto; }
+
+        .avatar {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            object-fit: cover;
+            border: 1px solid #3b4a61;
+            background: #111;
+            display: block;
+        }
+
+        .avatar-wrap::after {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border-radius: 22px;
+            border: 1px solid rgba(106, 168, 255, 0.35);
+            animation: pulseRing 4.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pulseRing {
+            0%, 100% { opacity: 0.25; transform: scale(1); }
+            50% { opacity: 0.65; transform: scale(1.04); }
+        }
+
+        .hero-body { min-width: 0; }
+
+        .title {
+            margin: 0;
+            font-size: 27px;
+            line-height: 1.3;
+            letter-spacing: 0.3px;
+            background: linear-gradient(92deg, #eef4ff, #9cc4ff 55%, #c9aaff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .title a { color: inherit; }
+        .title a:hover { text-decoration: none; opacity: 0.85; }
+
+        .tagline { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+        .stat { display: inline-flex; align-items: baseline; gap: 5px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+        .stat b { color: #cfe0ff; font-size: 14px; font-weight: 600; }
+
+        .socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.03);
+            font-size: 12px;
+            transition: border-color 0.18s, background 0.18s, transform 0.18s var(--ease);
+        }
+
+        .pill:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+        }
+
+        .card.wide { grid-column: 1 / -1; }
+
+        .grid > .card:nth-child(1) { animation-delay: 0.06s; }
+        .grid > .card:nth-child(2) { animation-delay: 0.12s; }
+        .grid > .card:nth-child(3) { animation-delay: 0.18s; }
+        .grid > .card:nth-child(4) { animation-delay: 0.24s; }
+        .grid > .card:nth-child(5) { animation-delay: 0.30s; }
+        .grid > .card:nth-child(6) { animation-delay: 0.36s; }
+
+        .card h2 {
+            margin: 0 0 14px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .card h2::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px rgba(106, 168, 255, 0.8);
+        }
+
+        .note { color: var(--muted); font-size: 12px; margin: -6px 0 12px; }
+
+        .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+
+        .links a {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding: 9px 12px;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.025);
+            transition: background 0.16s, border-color 0.16s, transform 0.16s var(--ease);
+        }
+
+        .links a:hover {
+            background: var(--accent-soft);
+            border-color: rgba(106, 168, 255, 0.3);
+            transform: translateX(3px);
+            text-decoration: none;
+        }
+
+        .links small { color: var(--muted); font-size: 12px; text-align: right; }
+
+        .featured a {
+            background: linear-gradient(120deg, rgba(106, 168, 255, 0.16), rgba(106, 168, 255, 0.04));
+            border-color: rgba(106, 168, 255, 0.35);
+        }
+
+        .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+        .chapters { display: grid; gap: 7px; margin-top: 14px; }
+        .chapter { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+        .chapter b { color: var(--muted); font-weight: 500; min-width: 46px; font-size: 12px; }
+
+        .chip {
+            display: inline-block;
+            padding: 2px 9px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #111722;
+            font-size: 12px;
+            transition: border-color 0.16s, background 0.16s, transform 0.16s var(--ease);
+        }
+
+        .chip:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+
+        .status { font-size: 12px; color: var(--muted); }
+        .count { float: right; font-size: 12px; color: var(--muted); }
+
+        .fb-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; }
+        .fb-len { font-size: 12px; color: var(--muted); }
+        .fb-len.warn { color: #e5b567; }
+
+        .fb-list {
+            display: grid;
+            gap: 8px;
+            margin-top: 12px;
+            max-height: 340px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        /* display:grid 会盖掉 hidden 属性自带的 display:none，必须显式声明 */
+        .fb-list[hidden] { display: none; }
+
+        .fb-item {
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        .fb-item time { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+        .fb-item p { margin: 0; font-size: 13px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+        .fb-empty { color: var(--muted); font-size: 12px; }
+
+        footer {
+            margin-top: 22px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--panel);
+            padding: 20px 22px;
+            color: var(--muted);
+            font-size: 13px;
+            animation: riseIn 0.55s var(--ease) both;
+            animation-delay: 0.42s;
+        }
+
+        footer strong { color: var(--text); font-weight: 600; }
+        footer ul { margin: 10px 0 0; padding-left: 18px; }
+        footer li { margin: 3px 0; }
+
+        @media (max-width: 720px) {
+            .wrap { padding: 24px 14px 48px; }
+            .hero { padding: 20px; }
+            .title { font-size: 22px; }
+            .grid { grid-template-columns: 1fr; }
+            .card { padding: 18px; }
+            .links a { flex-direction: column; gap: 2px; }
+            .links small { text-align: left; }
+            .count { float: none; display: block; margin-top: 8px; }
+        }
+    </style>
+    <script src="/jquery.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+    <header class="hero">
+        <div class="avatar-wrap">
+            <img class="avatar" src="/icon.png" alt="Leo_hele 的头像">
+        </div>
+        <div class="hero-body">
+            <h1 class="title"><a href="/jumpto/8888/user/2194">Leo_hele</a> · 个人主页</h1>
+            <div class="tagline">保持安静，认真做事。这里放我的作品、工具和学习资料。</div>
+            <div class="stat">已发布 <b id="productCount">—</b> 个产品，全部可直接下载</div>
+            <nav class="socials" aria-label="个人链接">
+                <a class="pill" href="https://github.com/Leo-hele" target="_blank" rel="noopener">GitHub</a>
+                <a class="pill" href="https://leo-hele.github.io/" target="_blank" rel="noopener">个人博客</a>
+                <a class="pill" href="https://www.zhihu.com/people/Leo_hele" target="_blank" rel="noopener">知乎</a>
+                <a class="pill" href="https://www.luogu.com.cn/user/1068806" target="_blank" rel="noopener">洛谷</a>
+                <a class="pill" href="https://www.luogu.com.cn/team/123838" target="_blank" rel="noopener">洛谷团队</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="grid">
+        <section class="card featured">
+            <h2>常用入口</h2>
+            <p class="note">下载统一走产品页，版本与校验值都在那里。</p>
+            <ul class="links">
+                <li><a href="/products/">产品下载 / 版本查询 <small>最新版本 · SHA-256 校验</small></a></li>
+                <li><a href="/jumpto/8888/user/2194">7FA4 OJ 个人主页 <small>自动选择校内 / 公网站点</small></a></li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>插件与工具</h2>
+            <ul class="links">
+                <li><a href="/plugins/">插件一键安装 <small>VS Code + 浏览器扩展合集</small></a></li>
+                <li><a href="/jumpto/9080/tools/common-soft/-/tree/main/ext/Browser" target="_blank" rel="noopener">浏览器插件仓库 <small>Dark Reader、Better History 等</small></a></li>
+                <li><a href="https://latexlive.com/" target="_blank" rel="noopener">LatexLive <small>在线公式编辑</small></a></li>
+                <li><a href="/tools/#graph_editor">画图工具 <small>Graph Editor</small></a></li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>工具与资料</h2>
+            <ul class="links">
+                <li><a href="/user-find/">用户查找器</a></li>
+                <li><a href="/jumpto/8888/submissions/?id=906988" target="_blank" rel="noopener">加密器</a></li>
+                <li><a href="/jumpto/8888/submissions/?id=913817" target="_blank" rel="noopener">火车头</a></li>
+                <li><a href="/latex/">Latex 公式大全</a></li>
+                <li><a href="/OI-wiki/">OI-Wiki</a></li>
+                <li><a href="/testlib.zip" download>Testlib <small>ZIP 下载</small></a></li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>计划中</h2>
+            <p class="muted">暂无。</p>
+        </section>
+
+        <section class="card wide">
+            <h2>PPT 快速跳转</h2>
+            <div class="row">
+                <label for="pptInput">输入编号（如 <code>4.1</code> 或 <code>4.1.pdf</code>）</label>
+                <input type="text" id="pptInput" placeholder="例如 4.1" size="12">
+                <button type="button" onclick="goPPT()">跳转</button>
+            </div>
+            <div class="chapters">
+                <div class="chapter"><b>第 1 章</b>
+                    <a class="chip" href="/PPT1.2.pdf">1.2</a><a class="chip" href="/PPT1.4.pdf">1.4</a><a class="chip" href="/PPT1.5.pdf">1.5</a>
+                </div>
+                <div class="chapter"><b>第 2 章</b>
+                    <a class="chip" href="/PPT2.1.pdf">2.1</a><a class="chip" href="/PPT2.2.pdf">2.2</a><a class="chip" href="/PPT2.3.pdf">2.3</a><a class="chip" href="/PPT2.4.pdf">2.4</a><a class="chip" href="/PPT2.5.pdf">2.5</a>
+                </div>
+                <div class="chapter"><b>第 3 章</b>
+                    <a class="chip" href="/PPT3.1.pdf">3.1</a><a class="chip" href="/PPT3.2.pdf">3.2</a><a class="chip" href="/PPT3.3.pdf">3.3</a><a class="chip" href="/PPT3.4.pdf">3.4</a><a class="chip" href="/PPT3.5.pdf">3.5</a>
+                </div>
+                <div class="chapter"><b>第 4 章</b>
+                    <a class="chip" href="/PPT4.1.pdf">4.1</a><a class="chip" href="/PPT4.2.pdf">4.2</a><a class="chip" href="/PPT4.3.pdf">4.3</a><a class="chip" href="/PPT4.4.pdf">4.4</a><a class="chip" href="/PPT4.5.pdf">4.5</a>
+                </div>
+                <div class="chapter"><b>第 5 章</b>
+                    <a class="chip" href="/PPT5.1.pdf">5.1</a><a class="chip" href="/PPT5.2.pdf">5.2</a><a class="chip" href="/PPT5.3.pdf">5.3</a><a class="chip" href="/PPT5.4.pdf">5.4</a>
+                </div>
+                <div class="chapter"><b>第 6 章</b>
+                    <a class="chip" href="/PPT6.1.pdf">6.1</a><a class="chip" href="/PPT6.2.pdf">6.2</a><a class="chip" href="/PPT6.3.pdf">6.3</a><a class="chip" href="/PPT6.4.pdf">6.4</a><a class="chip" href="/PPT6.5.pdf">6.5</a>
+                </div>
+                <div class="chapter"><b>第 7 章</b>
+                    <a class="chip" href="/PPT7.2.pdf">7.2</a><a class="chip" href="/PPT7.5.pdf">7.5</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="card wide">
+            <h2>意见反馈</h2>
+            <p class="note">写点建议或问题，直接送到我这儿。<span class="count" id="fbCount"></span></p>
+            <div class="row" style="margin-bottom:10px;">
+                <label for="fbProduct">关于哪个产品</label>
+                <select id="fbProduct"><option value="">不针对特定产品 / 其它</option></select>
+            </div>
+            <label for="fbText" style="display:block; margin-bottom:6px;">你的意见</label>
+            <textarea id="fbText" rows="3" maxlength="500" placeholder="这里写意见…（最多 500 字）"></textarea>
+            <div class="fb-meta">
+                <span class="fb-len" id="fbLen">0 / 500</span>
+                <span class="status" id="fbMsg"></span>
+            </div>
+            <div class="row" style="margin-top:10px;">
+                <button type="button" id="fbBtn" onclick="sendFeedback()">提交</button>
+                <button type="button" id="fbAllBtn" onclick="toggleAllFeedback()">查看所有意见</button>
+            </div>
+            <div class="fb-list" id="fbList" hidden></div>
+        </section>
+    </main>
+
+    <footer>
+        <strong>联系我</strong>
+        <div style="margin-top:6px;">
+            邮箱：
+            <a href="mailto:leo-hele@outlook.com">leo-hele@outlook.com</a> ·
+            <a href="mailto:leo-hele@qq.com">leo-hele@qq.com</a> ·
+            <a href="mailto:3682986542@qq.com">3682986542@qq.com</a>
+            <br>
+            QQ：<a href="https://qm.qq.com/cgi-bin/qm/qr?k=3682986542&jump_from=webapi" target="_blank" rel="noopener">3682986542</a>
+        </div>
+        <ul>
+            <li>需要新功能：附上链接或文件（文件夹太大就放进 7FA4 文件下载器）。</li>
+            <li>发现问题：附上问题描述，也可以直接用上面的意见反馈。</li>
+        </ul>
+    </footer>
+</div>
+
+<script>
+  function goPPT() {
+    var input = document.getElementById('pptInput').value.trim();
+    if (!input) return;
+    var filename = 'PPT' + (input.endsWith('.pdf') ? input : input + '.pdf');
+    window.location.href = '/' + filename;
+  }
+  document.getElementById('pptInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') goPPT();
+  });
+
+  // 产品总数（读不到就不显示）
+  fetch('/version.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      var keys = data ? Object.keys(data) : [];
+      if (keys.length) document.getElementById('productCount').textContent = keys.length;
+      var sel = document.getElementById('fbProduct');
+      keys.forEach(function (key) {
+        var opt = document.createElement('option');
+        opt.value = key;
+        opt.textContent = (data[key] && data[key].name) || key;
+        sel.appendChild(opt);
+      });
+    })
+    .catch(function () {});
+
+  // ---- 意见反馈：POST /api/feedback {text}，GET /api/feedback 取条数 + 全部意见 ----
+  var FB_URL = '/api/feedback';
+  var FB_MAX = 500;          // 单条字数上限（后端也会拦）
+  var fbListOpen = false;
+
+  function fbSetMsg(text, color) {
+    var msg = document.getElementById('fbMsg');
+    msg.textContent = text;
+    msg.style.color = color || '#8995a7';
+  }
+
+  // 按字符数统计（不按字节），接近上限时标黄
+  function fbUpdateLen() {
+    var ta = document.getElementById('fbText');
+    var el = document.getElementById('fbLen');
+    var n = Array.from(ta.value).length;
+    el.textContent = n + ' / ' + FB_MAX;
+    el.classList.toggle('warn', n >= FB_MAX);
+  }
+  document.getElementById('fbText').addEventListener('input', fbUpdateLen);
+
+  async function sendFeedback() {
+    var ta = document.getElementById('fbText');
+    var btn = document.getElementById('fbBtn');
+    var sel = document.getElementById('fbProduct');
+    var chosen = sel && sel.options[sel.selectedIndex];
+    var prefix = chosen && chosen.value ? '[' + chosen.textContent.trim() + '] ' : '';
+    var text = ta.value.trim();
+    if (!text) { fbSetMsg('先写点内容吧', '#e5b567'); return; }
+    if (Array.from(text).length > FB_MAX) {
+      fbSetMsg('最多 ' + FB_MAX + ' 字，先删一点吧', '#e5b567');
+      return;
+    }
+    btn.disabled = true;
+    fbSetMsg('提交中…');
+    try {
+      var res = await fetch(FB_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: prefix + text })
+      });
+      var data = null;
+      try { data = await res.json(); } catch (e) { data = null; }
+      if (res.ok && !(data && data.ok === false)) {
+        fbSetMsg('已收到，谢谢！', '#6fcf6f');
+        ta.value = '';
+        fbUpdateLen();
+        await loadFeedbackCount();
+        if (fbListOpen) await loadAllFeedback();
+      } else {
+        fbSetMsg('提交失败：' + ((data && (data.err || data.error)) || ('HTTP ' + res.status)), '#ff8080');
+      }
+    } catch (e) {
+      fbSetMsg('提交失败：' + e.message, '#ff8080');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function toggleAllFeedback() {
+    var list = document.getElementById('fbList');
+    fbListOpen = !fbListOpen;
+    list.hidden = !fbListOpen;
+    document.getElementById('fbAllBtn').textContent = fbListOpen ? '收起意见' : '查看所有意见';
+    if (fbListOpen) await loadAllFeedback();
+  }
+
+  async function loadAllFeedback() {
+    var list = document.getElementById('fbList');
+    list.textContent = '加载中…';
+    try {
+      var res = await fetch(FB_URL, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var data = await res.json();
+      var items = (data && data.items) || [];
+      list.textContent = '';
+      if (!items.length) {
+        var empty = document.createElement('div');
+        empty.className = 'fb-empty';
+        empty.textContent = '还没有意见。';
+        list.appendChild(empty);
+        return;
+      }
+      // 文件里按时间正序追加，展示时最新在上
+      items.slice().reverse().forEach(function (it) {
+        var box = document.createElement('div');
+        box.className = 'fb-item';
+        var when = document.createElement('time');
+        when.textContent = (it && it.time) || '';
+        var body = document.createElement('p');
+        body.textContent = (it && it.text) || '';
+        box.appendChild(when);
+        box.appendChild(body);
+        list.appendChild(box);
+      });
+    } catch (e) {
+      list.textContent = '';
+      var err = document.createElement('div');
+      err.className = 'fb-empty';
+      err.textContent = '读取失败：' + e.message;
+      list.appendChild(err);
+    }
+  }
+
+  async function loadFeedbackCount() {
+    var el = document.getElementById('fbCount');
+    var btn = document.getElementById('fbAllBtn');
+    try {
+      var res = await fetch(FB_URL, { headers: { 'Accept': 'application/json' } });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var data = await res.json();
+      var n = Number(data && data.count);
+      el.textContent = isFinite(n) ? '已有 ' + n + ' 条意见' : '';
+      if (isFinite(n) && !fbListOpen) btn.textContent = '查看所有意见（' + n + '）';
+    } catch (e) {
+      el.textContent = '';
+    }
+  }
+
+  fbUpdateLen();
+  loadFeedbackCount();
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+﻿插件合集（7FA4 / Leo_hele）
+=====================================
+这是文件夹形式，不用解压，点哪个下哪个。
+
+【VS Code 插件】把要装的 .vsix 和 install-extensions.bat 放在同一个文件夹里，双击 bat：
+  7fa4-extensions.vsix                 本站 7FA4 OJ 插件（2.4.5）
+  cph-ng-0.7.10.vsix                   CPH NG（配合 Competitive Companion 使用）
+  cpptools-linux.vsix                  C/C++（Linux 版）
+  ms-ceintl.vscode-language-pack-zh-hans-1.54.2.vsix   简体中文语言包
+也可以手动装：VS Code -> 扩展 -> ... -> 从 VSIX 安装。
+
+【浏览器扩展】
+  Asterveil-0.2.1-chrome.zip / Asterveil-Pro-0.2.1-chrome.zip
+      解压后 chrome://extensions 打开开发者模式 -> 加载已解压的扩展程序
+  Competitive-Companion/
+      逐个下载并保持 js/ 与 icons/ 子目录结构，同上加载
+
+最新版本与校验值：站点 /products/ 页面

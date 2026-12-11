@@ -176,14 +176,50 @@ async function vjudgeCookieOf(deps: CommandDeps): Promise<string> {
   }
 }
 
+/** 把从浏览器里复制的一大段（可能带换行/表头）压成一行 cookie。 */
+function normalizeCookieInput(text: string): string {
+  return text
+    .replace(/\r?\n/g, ' ')
+    .replace(/^\s*cookie\s*:\s*/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export async function cmdSetVjudgeCookie(deps: CommandDeps): Promise<void> {
-  const value = await vscode.window.showInputBox({
-    prompt: 'vjudge Cookie（JSESSIONID=...，留空清除）',
-    password: true,
-    ignoreFocusOut: true,
-  });
-  if (value === undefined) {
+  // 单行输入框贴不了带换行的整段 Cookie，先给「从剪贴板读取」
+  let clip = '';
+  try {
+    clip = normalizeCookieInput(await vscode.env.clipboard.readText());
+  } catch {
+    clip = '';
+  }
+  const mode = await vscode.window.showQuickPick(
+    [
+      ...(clip ? [{ label: '$(clippy) 从剪贴板读取', description: clip.length > 90 ? `${clip.slice(0, 90)}…` : clip, id: 'clip' }] : []),
+      { label: '$(keyboard) 手动输入', id: 'input' },
+      { label: '$(trash) 清除已保存的 Cookie', id: 'clear' },
+    ],
+    { placeHolder: 'vjudge Cookie 怎么给？', ignoreFocusOut: true },
+  );
+  if (!mode) {
     return;
+  }
+  if (mode.id === 'clear') {
+    await deps.secrets.delete(VJ_COOKIE_KEY);
+    log(deps, '[vjudge] Cookie 已清除');
+    vscode.window.showInformationMessage('vjudge Cookie 已清除');
+    return;
+  }
+  let value = mode.id === 'clip' ? clip : undefined;
+  if (value === undefined) {
+    value = await vscode.window.showInputBox({
+      prompt: 'vjudge Cookie（JSESSIONID=...，留空清除）',
+      ignoreFocusOut: true,
+    });
+    if (value === undefined) {
+      return;
+    }
+    value = normalizeCookieInput(value);
   }
   if (value.trim()) {
     await deps.secrets.store(VJ_COOKIE_KEY, value.trim());
@@ -1476,7 +1512,7 @@ export async function cmdRunSamples(deps: CommandDeps, uri?: vscode.Uri, options
     fs.mkdirSync(tempDir, { recursive: true });
     const exe = path.join(tempDir, process.platform === 'win32' ? 'main.exe' : 'main');
 
-    log(deps, `[编译] ${picked.source}  (${cfg.compiler} -std=${cfg.std} -O2)`);
+    log(deps, `[编译] ${picked.source}  (${cfg.compiler} ${cfg.compileArgs})`);
     const compiled = await deps.workspace.compile(picked.source, exe);
     if (!compiled.ok) {
       log(deps, '[编译失败]');
@@ -1938,6 +1974,23 @@ function findStressFile(folder: string, kind: 'brute' | 'gen', exclude: string[]
   return undefined;
 }
 
+/** 设置编译参数（不再有固定 -std=）。 */
+export async function cmdSetCompileArgs(deps: CommandDeps): Promise<void> {
+  const cfg = vscode.workspace.getConfiguration('sevenfa4');
+  const value = await vscode.window.showInputBox({
+    prompt: '编译参数（空格分隔，原样放在源码文件名之前）',
+    value: settings().compileArgs,
+    placeHolder: '-std=c++20 -O2 -pipe',
+    ignoreFocusOut: true,
+  });
+  if (value === undefined) {
+    return;
+  }
+  await cfg.update('compileArgs', value.trim(), vscode.ConfigurationTarget.Global);
+  log(deps, `[编译] 参数已保存：${settings().compiler} ${value.trim()}`);
+  vscode.window.showInformationMessage(`编译参数已保存：${value.trim() || '（空）'}`);
+}
+
 export async function cmdStress(deps: CommandDeps, uri?: vscode.Uri): Promise<void> {
   try {
     const picked = await sourceForLocal(deps, uri);
@@ -1945,7 +1998,12 @@ export async function cmdStress(deps: CommandDeps, uri?: vscode.Uri): Promise<vo
       return;
     }
     const folder = picked.folder;
-    const solution = picked.source;
+    // 正解优先用题目目录里那份主代码（meta.cpp / {short}.cpp）：
+    // 在 gen.cpp 上点对拍时，别把生成器当成正解。
+    const mainSource = deps.workspace.pickSource(folder);
+    const solution = /(^|[\\/])(gen|maker|rand|brute|baoli|bf)\b/i.test(picked.source) && mainSource
+      ? mainSource
+      : picked.source;
     let brute = findStressFile(folder, 'brute', [path.basename(solution)]);
     if (!brute) {
       const chosen = await vscode.window.showOpenDialog({
@@ -2780,6 +2838,41 @@ export async function cmdOpenUserPage(deps: CommandDeps, target?: unknown): Prom
   await vscode.env.openExternal(vscode.Uri.parse(`${base}/user/${uid}`));
 }
 
+/** 递归删除目录，返回没删掉的路径（空数组 = 全干净）。 */
+function removeDirHard(dir: string): string[] {
+  const left: string[] = [];
+  let names: string[] = [];
+  try {
+    names = fs.readdirSync(dir);
+  } catch {
+    return [dir];
+  }
+  for (const name of names) {
+    const target = path.join(dir, name);
+    try {
+      const stat = fs.lstatSync(target);
+      if (stat.isDirectory()) {
+        left.push(...removeDirHard(target));
+      } else {
+        try {
+          fs.chmodSync(target, 0o666);
+        } catch {
+          // chmod 失败也照删
+        }
+        fs.unlinkSync(target);
+      }
+    } catch {
+      left.push(target);
+    }
+  }
+  try {
+    fs.rmdirSync(dir);
+  } catch {
+    left.push(dir);
+  }
+  return left;
+}
+
 /** 把题目从本地删掉：只删题目目录，站点上的题目与提交都不动。 */
 export async function cmdDeleteLocalProblem(deps: CommandDeps, refArg?: unknown): Promise<void> {
   const ref = asProblemRef(refArg);
@@ -2809,7 +2902,12 @@ export async function cmdDeleteLocalProblem(deps: CommandDeps, refArg?: unknown)
     return;
   }
   try {
-    fs.rmSync(dir, { recursive: true, force: true });
+    // 递归删干净：Windows 上只读文件 / 还开着的编辑器会让 rmSync 静默留下空目录（以前剩的 samples 就是这样）
+    const left = removeDirHard(dir);
+    if (left.length) {
+      vscode.window.showWarningMessage(`有 ${left.length} 个文件没删掉（可能被占用），已列在输出里。`, '打开输出');
+      left.slice(0, 20).forEach((file) => log(deps, `[删除] 残留：${file}`));
+    }
   } catch (error) {
     vscode.window.showErrorMessage(`删除失败：${messageOf(error)}`);
     return;

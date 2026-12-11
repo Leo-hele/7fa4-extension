@@ -324,7 +324,7 @@ const SCRIPT = `const $ = (id) => document.getElementById(id);
     }
   }
 
-  function ioBlock(label, text, cls) {
+  function ioBlock(label, text, cls, kind, index) {
     const wrap = document.createElement('div');
     wrap.className = 'io';
     const head = document.createElement('div');
@@ -333,6 +333,15 @@ const SCRIPT = `const $ = (id) => document.getElementById(id);
     name.textContent = label;
     const spacer = document.createElement('span');
     spacer.className = 'spacer';
+    const open = document.createElement('button');
+    open.className = 'mini';
+    open.type = 'button';
+    open.title = '在编辑器里打开这个文件';
+    open.textContent = '打开文件';
+    open.addEventListener('click', function (event) {
+      event.stopPropagation();
+      vscode.postMessage({ type: 'openIo', kind: kind, index: index });
+    });
     const copy = document.createElement('button');
     copy.className = 'mini';
     copy.type = 'button';
@@ -344,6 +353,7 @@ const SCRIPT = `const $ = (id) => document.getElementById(id);
     });
     head.appendChild(name);
     head.appendChild(spacer);
+    head.appendChild(open);
     head.appendChild(copy);
     wrap.appendChild(head);
     const pre = document.createElement('pre');
@@ -409,10 +419,10 @@ const SCRIPT = `const $ = (id) => document.getElementById(id);
       diff.textContent = '从第 ' + item.diffLine + ' 行开始不同';
       body.appendChild(diff);
     }
-    if (item.input !== undefined && item.input !== null) body.appendChild(ioBlock('输入', item.input, ''));
-    if (item.expected !== undefined && item.expected !== null) body.appendChild(ioBlock('答案', item.expected, ok ? '' : 'diff'));
-    if (item.actual !== undefined && item.actual !== null) body.appendChild(ioBlock('输出', item.actual, ok ? '' : 'diff'));
-    if (item.stderr) body.appendChild(ioBlock('stderr', item.stderr, 'diff'));
+    if (item.input !== undefined && item.input !== null) body.appendChild(ioBlock('输入', item.input, '', 'in', index));
+    if (item.expected !== undefined && item.expected !== null) body.appendChild(ioBlock('答案', item.expected, ok ? '' : 'diff', 'ans', index));
+    if (item.actual !== undefined && item.actual !== null) body.appendChild(ioBlock('输出', item.actual, ok ? '' : 'diff', 'out', index));
+    if (item.stderr) body.appendChild(ioBlock('stderr', item.stderr, 'diff', 'err', index));
     row.appendChild(body);
 
     if (ok) row.classList.add('collapsed');
@@ -987,6 +997,38 @@ export async function cmdOpenHub(
           } catch (error) {
             await post({ type: 'sampleSaved', index, text: `保存失败：${error instanceof Error ? error.message : String(error)}` });
           }
+          return;
+        }
+
+        // 结果卡片上的「打开文件」：输入/答案/输出/stderr 直接开成编辑器文档
+        case 'openIo': {
+          const pid = String(message.pid || selectedPid);
+          const index = Number(message.index);
+          const kind = String(message.kind || '');
+          const dir = pid ? deps.workspace.findDir(pid) : undefined;
+          const cases = dir ? deps.workspace.collectSamples(dir) : [];
+          const item = cases[index];
+          if (!dir || !item) {
+            await say('[样例] 找不到这一组样例文件', true);
+            return;
+          }
+          const stem = item.name.replace(/\.in$/i, '');
+          const sampleDir = path.join(dir, 'samples');
+          const target = kind === 'in'
+            ? item.inputPath
+            : kind === 'ans'
+              ? (item.expectedPath || path.join(sampleDir, `${stem}.ans`))
+              : path.join(sampleDir, `${stem}.${kind === 'err' ? 'err' : 'out'}`);
+          if (!fs.existsSync(target)) {
+            try {
+              fs.writeFileSync(target, '', 'utf8');
+            } catch (error) {
+              await say(`[样例] 打不开 ${path.basename(target)}：${error instanceof Error ? error.message : String(error)}`, true);
+              return;
+            }
+          }
+          const document = await vscode.workspace.openTextDocument(target);
+          await vscode.window.showTextDocument(document, { preview: true });
           return;
         }
 

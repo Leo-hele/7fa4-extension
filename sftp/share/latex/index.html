@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>LaTeX 公式大全</title>
+<link rel="icon" href="/icon.png">
+</head>
+<body>
+
+<div data-streaming="false" class="container-qX9Csx md-box-root" style="--md-box-color-fg:rgba(0, 0, 0, 1.0); --md-box-color-fg-muted:rgba(0, 0, 0, 0.55); --md-box-color-bg:#ffffff; --md-box-color-border:rgba(28, 31, 35, 0.08); --md-box-color-accent:#0057ff; --md-box-color-accent-hover:#004ad9; --md-box-color-surface-muted:rgba(0, 0, 0, 0.06); --md-box-color-surface-subtle:rgba(0, 0, 0, 0.04); --md-box-color-border-emphasis:rgba(0, 0, 0, 0.25); --md-box-color-syntax-text:rgba(0, 0, 0, 0.85); --md-box-color-syntax-doc:rgba(0, 0, 0, 0.45); --md-box-color-syntax-link:rgba(47, 116, 255, 1); --md-box-color-syntax-number:rgba(229, 69, 149, 1); --md-box-color-syntax-keyword:rgba(153, 82, 225, 1); --md-box-color-syntax-function:rgba(255, 93, 77, 1); --md-box-color-syntax-variable:rgba(0, 0, 0, 0.85); --md-box-color-syntax-parameter:rgba(77, 166, 33, 1); --md-box-color-syntax-selection-bg:rgba(169, 214, 255, 1); --md-box-color-syntax-selector:rgba(54, 178, 171, 1); --md-box-color-syntax-property:rgba(201, 145, 0, 1); --md-box-color-syntax-property-access:rgba(204, 119, 0, 1); --md-box-color-syntax-inserted:rgba(112, 198, 50, 0.93); --md-box-color-syntax-url:rgba(121, 192, 255, 1); --md-box-color-syntax-atrule:rgba(165, 214, 255, 1); --md-box-typography-font-sans:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif; --md-box-typography-font-mono:Menlo, Monaco, Consolas, 'Courier New', monospace; --md-box-typography-font-size-xs:12px; --md-box-typography-font-size-sm:14px; --md-box-typography-font-size-md:16px; --md-box-typography-font-size-lg:18px; --md-box-typography-font-size-xl:20px; --md-box-typography-line-height-sm:22px; --md-box-typography-line-height-md:24px; --md-box-typography-line-height-lg:28px; --md-box-typography-font-weight-normal:400; --md-box-typography-font-weight-medium:600; --md-box-typography-font-weight-bold:700; --md-box-radius-sm:4px; --md-box-radius-md:8px; --md-box-radius-lg:12px; --md-box-spacing-xs:4px; --md-box-spacing-sm:8px; --md-box-spacing-md:12px; --md-box-spacing-lg:16px; --md-box-spacing-xl:20px; --md-box-size-xs:4px; --md-box-size-sm:8px; --md-box-size-md:12px; --md-box-size-lg:16px; --md-box-size-xl:20px;"><div class="container-fBOrXO"><h1 class="container-KCOKpE">LaTeX 数学专用语法 250 条（分类整理，公式环境、符号、算子、矩阵、绘图、排版全覆盖）</h1></div><div class="container-fBOrXO"><h2 class="container-KCOKpE">一、基础公式环境（1–15）</h2></div><div class="container-fBOrXO"><ol class="container-RLBpOb">
+<li>行内数学公式：<code>$数学内容$</code>，嵌入正文</li>
+<li>独立无编号公式：<code>\[ ... \]</code>，单独居中一行</li>
+<li>独立带编号公式：<code>\begin{equation} ... \end{equation}</code></li>
+<li>多公式对齐编号：<code>\begin{align} ... \end{align}</code></li>
+<li>多公式不分栏对齐：<code>align*</code> 无编号多行对齐</li>
+<li>多行一组共用编号：<code>\begin{gather} ... \end{gather}</code></li>
+<li>gather*：多行居中无编号公式组</li>
+<li>分段公式（分段函数）：<code>\begin{cases} ... \end{cases}</code></li>
+<li>左大括号分段：cases 环境，每行用 <code>&amp;</code> 对齐条件</li>
+<li>右大括号分段：<code>\begin{rcases}</code>（amsmath）</li>
+<li>多行公式拆分单行：<code>\split</code> 嵌套 equation</li>
+<li>公式内换行：<code>\\</code> 换行符，多行环境专用</li>
+<li>对齐标记：<code>&amp;</code>，指定等号 / 符号对齐位置</li>
+<li>公式跨页允许：<code>\allowdisplaybreaks</code></li>
+<li>公式引用标签：<code>\label{eq:name}</code>，文中 <code>\ref{eq:name}</code> 调用</li>
+</ol></div><div class="container-fBOrXO"><h2 class="container-KCOKpE">二、数字、基础运算符（16–35）</h2></div><div class="container-fBOrXO"><ol class="container-RLBpOb" start="16">
+<li>普通加减：<code>$a+b$</code>、<code>$a-b$</code></li>
+<li>乘号（叉乘）：<code>$a\times b$</code></li>
+<li>点乘：<code>$a\cdot b$</code></li>
+<li>星号乘：<code>$a*b$</code></li>
+<li>除号：<code>$a\div b$</code></li>
+<li>分数基础：<code>$\frac{a}{b}$</code> 普通分数</li>
+<li>小型行内分数：<code>$\tfrac{a}{b}$</code></li>
+<li>大型展示分数：<code>$\dfrac{a}{b}$</code></li>
+<li>连分数：<code>\cfrac{a}{b}</code> 分层标准连分数</li>
+<li>负号：<code>$-x$</code>；正负号：<code>$\pm$</code></li>
+<li>负正号：<code>$\mp$</code></li>
+<li>平方上标：<code>$x^2$</code>，单字符无需大括号</li>
+<li>多字符上标：<code>$x^{a+b}$</code></li>
+<li>下标：<code>$x_1$</code>；多字符下标 <code>$x_{i+j}$</code></li>
+<li>双重上下标：<code>$x_2^3$</code></li>
+<li>根号平方根：<code>$\sqrt{x}$</code></li>
+<li>n 次根式：<code>$\sqrt[n]{x}$</code></li>
+<li>四次方根简写：<code>$\sqrt[4]{x}$</code></li>
+<li>阶乘符号：<code>$n!$</code></li>
+<li>双阶乘：<code>$n!!$</code></li>
+</ol></div><div class="container-fBOrXO"><h2 class="container-KCOKpE">三、大小比较、不等号（36–50）</h2></div><div class="container-fBOrXO"><ol class="container-RLBpOb" start="36">
+<li>大于：<code>$&gt;$</code>；小于：<code>$&lt;$</code></li>
+<li>大于等于：<code>$\ge$</code> / <code>$\geq$</code></li>
+<li>小于等于：<code>$\le$</code> / <code>$\leq$</code></li>
+<li>远大于：<code>$\gg$</code>；远小于：<code>$\ll$</code></li>
+<li>不等于：<code>$\ne$</code> / <code>$\neq$</code></li>
+<li>近似等于：<code>$\approx$</code></li>
+<li>恒等于（全等）：<code>$\equiv$</code></li>
+<li>相似符号：<code>$\sim$</code></li>
+<li>相似且相等：<code>$\simeq$</code></li>
+<li>约等于波浪：<code>$\simeq$</code></li>
+<li>渐近等价：<code>$\asymp$</code></li>
+<li>不大于等于：<code>$\ngeq$</code></li>
+<li>不小于等于：<code>$\nleq$</code></li>
+<li>大于或近似：<code>$\gtrapprox$</code></li>
+<li>小于或近似：<code>$\lessapprox$</code></li>
+</ol></div><div class="container-fBOrXO"><h2 class="container-KCOKpE">四、集合逻辑符号（51–75）</h2></div><div class="container-fBOrXO"><ol class="container-RLBpOb" start="51">
+<li>空集：<code>$\emptyset$</code>；小写空集 <code>$\varnothing$</code>（推荐）</li>
+<li>属于：<code>$\in$</code>；不属于：<code>$\notin$</code></li>
+<li>子集：<code>$\subset$</code>；真子集 <code>$\subsetneq$</code></li>
+<li>超集：<code>$\supset$</code>；真超集 <code>$\supsetneq$</code></li>
+<li>包含等于：<code>$\subseteq$</code>、<code>$\supseteq$</code></li>
+<li>集合并集：<code>$\cup$</code>；交集：<code>$\cap$</code></li>
+<li>无穷并集：<code>$\bigcup$</code>；无穷交集：<code>$\bigcap$</code></li>
+<li>差集：<code>$\setminus$</code></li>
+<li>补集竖线：<code>$A^\complement$</code></li>
+<li>逻辑与：<code>$\land$</code>；逻辑或：<code>$\lor$</code></li>
+<li>逻辑非：<code>$\neg$</code></li>
+<li>蕴含推出：<code>$\implies$</code></li>
+<li>反向推出：<code>$\impliedby$</code></li>
+<li>等价当且仅当：<code>$\iff$</code></li>
+<li>存在量词：<code>$\exists$</code></li>
+<li>任意全称量词：<code>$\forall$</code></li>
+<li>分隔竖线（集合描述）：<code>$\mid$</code></li>
+<li>左花括号集合：<code>$\{ x \mid x&gt;0 \}$</code></li>
+<li>笛卡尔积：<code>$\times$</code></li>
+<li>不交并：<code>$\sqcup$</code>；无穷不交并 <code>$\bigsqcup$</code></li>
+<li>不包含：<code>$\not\subset$</code></li>
+<li>元素不包含：<code>$\not\ni$</code></li>
+<li>基数符号：<code>$\#S$</code></li>
+<li>实数集：<code>$\mathbb{R}$</code></li>
+<li>自然数集：<code>$\mathbb{N}$</code></li>
+</ol></div><div class="container-fBOrXO"><h2 class="container-KCOKpE">五、黑板粗体数集（76–85）（amsmath+amssymb）</h2></div><div class="container-fBOrXO"><ol class="container-RLBpOb" start="76">
+<li>整数集：<code>$\mathbb{Z}$</code></li>
+<li>有理数集：<code>$\mathbb{Q}$</code></li>
+<li>复数集：<code>$\mathbb{C}$</code></li>
+<li>正整数集：<code>$\mathbb{N}^*$</code></li>
+<li>四元数：<code>$\mathbb{H}$</code></li>
+<li>有限域：<code>$\mathbb{F}$</code></li>
+<li>质数集：<code>$\mathbb{P}$</code></li>
+<li>欧氏空间：<code>$\mathbb{R}^n$</code></li>
+<li>单位区间：<code>$\mathbb{I}$</code></li>
+<li>有理数扩张：<code>$\mathbb{Q}(\sqrt{2})$</code></li>
+</ol></div><div class="container-fBOrXO"><h2 class="container-KCOKpE">六、希腊字母（小写 86–105）</h2></div><div class="container-fBOrXO"><ol class="container-RLBpOb" start="86">
+<li>α <code>$\alpha$</code> 87. β <code>$\beta$</code> 88. γ <code>$\gamma$</code></li>
+<li>δ <code>$\delta$</code> 90. ε <code>$\epsilon$</code> 91. 斜 ε <code>$\varepsilon$</code></li>
+<li>ζ <code>$\zeta$</code> 93. η <code>$\eta$</code> 94. θ <code>$\theta$</code></li>
+<li>斜 θ <code>$\vartheta$</code> 96. ι <code>$\iota$</code> 97. κ <code>$\kappa$</code></li>
+<li>λ <code>$\lambda$</code> 99. μ <code>$\mu$</code> 100. ν <code>$\nu$</code></li>
+<li>ξ <code>$\xi$</code> 102. π <code>$\pi$</code> 103. 斜 π <code>$\varpi$</code></li>
+<li>ρ <code>$\rho$</code> 105. 斜 ρ <code>$\varrho$</code></li>
+</ol></div><div class="container-fBOrXO"><h2 class="container-KCOKpE">七、大写希腊字母（106–120）</h2></div><div class="container-fBOrXO"><ol class="container-RLBpOb" start="106">
+<li>Γ <code>$\Gamma$</code> 107. Δ <code>$\Delta$</code> 108. Θ <code>$\Theta$</code></li>
+<li>Λ <code>$\Lambda$</code> 110. Ξ <code>$\Xi$</code> 111. Π <code>$\Pi$</code></li>
+<li>Σ <code>$\Sigma$</code> 113. Υ <code>$\Upsilon$</code> 114. Φ <code>$\Phi$</code></li>
+<li>斜 Φ <code>$\varPhi$</code> 116. Ψ <code>$\Psi$</code> 117. Ω <code>$\Omega$</code></li>
+<li>小写 σ <code>$\sigma$</code> 119. 末尾 σ <code>$\varsigma$</code> 120. τ <code>$\tau$</code></li>
+</ol></div><div class="container-fBOrXO"><h2 class="container-KCOKpE">八、求和、积分、极限算子（121–145）</h2></div><div class="container-fBOrXO"><ol class="container-RLBpOb" start="121">
+<li>有限求和符号：<code>$\sum$</code></li>
+<li>上下限求和：<code>$\sum_{i=1}^n x_i$</code></li>
+<li>双重求和：<code>$\sum_{i}\sum_{j}$</code></li>
+<li>乘积符号：<code>$\prod$</code></li>
+<li>定积分：<code>$\int$</code></li>
+<li>上下限定积分：<code>$\int_a^b f(x)dx$</code></li>
+<li>二重积分：<code>$\iint$</code></li>
+<li>三重积分：<code>$\iiint$</code></li>
+<li>环路闭合积分：<code>$\oint$</code></li>
+<li>二重环路积分：<code>$\oiint$</code></li>
+<li>无穷积分上下限：<code>$\int_{-\infty}^{+\infty}$</code></li>
+<li>极限符号：<code>$\lim$</code></li>
+<li>下标极限：<code>$\lim_{x\to 0}$</code></li>
+<li>上极限：<code>$\varlimsup$</code></li>
+<li>下极限：<code>$\varliminf$</code></li>
+<li>最大值算子：<code>$\max$</code></li>
+<li>最小值算子：<code>$\min$</code></li>
+<li>上确界：<code>$\sup$</code></li>
+<li>下确界：<code>$\inf$</code></li>
+<li>下取整地板函数：<code>$\lfloor x \rfloor$</code></li>
+<li>上取整天花板：<code>$\lceil x \rceil$</code></li>
+<li>平均值算子：<code>$\operatorname{avg}$</code></li>
+<li>概率期望：<code>$\mathbb{E}$</code></li>
+<li>方差算子：<code>$\operatorname{Var}$</code></li>
+<li>协方差：<code>$\operatorname{Cov}$</code></li>
+</ol></div><div class="container-fBOrXO"><h2 class="container-KCOKpE">九、三角函数、双曲函数（146–165）</h2></div><div class="container-fBOrXO"><ol class="container-RLBpOb" start="146">
+<li>正弦 <code>$\sin x$</code> 147. 余弦 <code>$\cos x$</code></li>
+<li>正切 <code>$\tan x$</code> 149. 余切 <code>$\cot x$</code></li>
+<li>正割 <code>$\sec x$</code> 151. 余割 <code>$\csc x$</code></li>
+<li>反正弦 <code>$\arcsin$</code> 153. 反余弦 <code>$\arccos$</code></li>
+<li>反正切 <code>$\arctan$</code> 155. 双曲正弦 <code>$\sinh$</code></li>
+<li>双曲余弦 <code>$\cosh$</code> 157. 双曲正切 <code>$\tanh$</code></li>
+<li>反双曲正弦 <code>$\operatorname{arsinh}$</code></li>
+<li>角度符号：<code>$^\circ$</code> 如 <code>$90^\circ$</code></li>
+<li>三角函数平方：<code>$\sin^2 x$</code></li>
+<li>余矢 <code>$\operatorname{versin}$</code></li>
+<li>辐角 <code>$\arg z$</code></li>
+<li>复数模 <code>$|z|$</code></li>
+<li>辐角主值 <code>$\operatorname{Arg}$</code></li>
+<li>极坐标相位 <code>$\theta$</code></li>
+</ol></div><div class="container-fBOrXO"><h2 class="container-KCOKpE">十、对数、指数、特殊函数（166–180）</h2></div><div class="container-fBOrXO"><ol class="container-RLBpOb" start="166">
+<li>自然对数 <code>$\ln x$</code></li>
+<li>常用对数 <code>$\log x$</code></li>
+<li>自定义底数对数 <code>$\log_2 x$</code></li>
+<li>指数函数 <code>$e^x$</code></li>
+<li>指数算子 <code>$\exp(x)$</code></li>
+<li>伽马函数 <code>$\Gamma(x)$</code></li>
+<li>贝塔函数 <code>$\mathrm{B}(a,b)$</code></li>
+<li>误差函数 <code>$\operatorname{erf}$</code></li>
+<li>黎曼 ζ 函数 <code>$\zeta(s)$</code></li>
+<li>阶乘伽马关系 <code>$\Gamma(n)=(n-1)!$</code></li>
+<li>调和数 <code>$H_n$</code></li>
+<li>指示函数 <code>$\mathbf{1}_A$</code></li>
+<li>多重对数 <code>$\operatorname{Li}_2$</code></li>
+<li>狄拉克 δ 函数 <code>$\delta(x)$</code></li>
+<li>赫维西阶跃 <code>$\theta(x)$</code></li>
+</ol></div><div class="container-fBOrXO"><h2 class="container-KCOKpE">十一、向量、矩阵、行列式（181–200）</h2></div><div class="container-fBOrXO"><ol class="container-RLBpOb" start="181">
+<li>粗体向量：<code>$\mathbf{v}$</code></li>
+<li>箭头向量：<code>$\vec{v}$</code></li>
+<li>单位向量：<code>$\hat{\mathbf{e}}$</code></li>
+<li>向量内积点乘：<code>$\mathbf{a}\cdot\mathbf{b}$</code></li>
+<li>向量叉乘：<code>$\mathbf{a}\times\mathbf{b}$</code></li>
+<li>向量范数：<code>$\|\mathbf{x}\|$</code></li>
+<li>一维小矩阵 <code>$\begin{pmatrix}a&amp;b\end{pmatrix}$</code></li>
+<li>2 阶矩阵：<code>$\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix}$</code></li>
+<li>方括号矩阵：<code>$\begin{bmatrix}a\\b\end{bmatrix}$</code></li>
+<li>行列式竖线矩阵：<code>$\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}$</code></li>
+<li>大括号矩阵：<code>$\begin{Bmatrix}x\\y\end{Bmatrix}$</code></li>
+<li>小括号矩阵 pmatrix、中括号 bmatrix</li>
+<li>矩阵转置上标：<code>$A^\top$</code></li>
+<li>共轭转置：<code>$A^*$</code></li>
+<li>逆矩阵：<code>$A^{-1}$</code></li>
+<li>矩阵迹：<code>$\operatorname{tr}(A)$</code></li>
+<li>矩阵秩：<code>$\operatorname{rank}(A)$</code></li>
+<li>单位矩阵：<code>$I_n$</code></li>
+<li>零矩阵：<code>$O$</code></li>
+<li>对角矩阵 <code>$\operatorname{diag}(a,b,c)$</code></li>
+</ol></div><div class="container-fBOrXO"><h2 class="container-KCOKpE">十二、修饰符号（上标帽子、横线、波浪 201–220）</h2></div><div class="container-fBOrXO"><ol class="container-RLBpOb" start="201">
+<li>变量帽子（估计量）：<code>$\hat{x}$</code></li>
+<li>宽帽子：<code>$\widehat{xy}$</code></li>
+<li>单波浪：<code>$\tilde{x}$</code></li>
+<li>宽波浪：<code>$\widetilde{abc}$</code></li>
+<li>上横线均值：<code>$\bar{x}$</code></li>
+<li>宽上横线：<code>$\overline{x+y}$</code></li>
+<li>下横线：<code>$\underline{x}$</code></li>
+<li>单箭头：<code>$\vec{x}$</code></li>
+<li>双向箭头：<code>$\overleftrightarrow{AB}$</code></li>
+<li>向上箭头：<code>$\overrightarrow{AB}$</code></li>
+<li>向下箭头：<code>$\overleftarrow{AB}$</code></li>
+<li>点（导数）：<code>$\dot{x}$</code></li>
+<li>双点二阶导：<code>$\ddot{x}$</code></li>
+<li>三重点：<code>$\dddot{x}$</code></li>
+<li>重音撇：<code>$x'$</code>一阶导</li>
+<li>二阶撇导：<code>$x''$</code></li>
+<li>粗黑体字母：<code>$\mathbf{A}$</code></li>
+<li>花体字母：<code>$\mathcal{F}$</code></li>
+<li>手写花体：<code>$\mathscr{L}$</code></li>
+<li>空心黑板粗体：<code>$\mathbb{R}$</code></li>
+</ol></div><div class="container-fBOrXO"><h2 class="container-KCOKpE">十三、括号、分隔符、自适应大小（221–235）</h2></div><div class="container-fBOrXO"><ol class="container-RLBpOb" start="221">
+<li>普通小括号 <code>( )</code></li>
+<li>中括号 <code>[ ]</code></li>
+<li>花括号 <code>\{ \}</code>（转义，必须加反斜杠）</li>
+<li>竖线绝对值 <code>| |</code></li>
+<li>双竖线范数 <code>\| \|</code></li>
+<li>左自适应括号：<code>\left(</code></li>
+<li>右自适应括号：<code>\right)</code></li>
+<li>自适应大括号分段：<code>\left\{ \begin{cases}</code></li>
+<li>无匹配空白自适应：<code>\left. \right)</code></li>
+<li>中间分隔竖线：<code>\middle|</code></li>
+<li>小于大于尖括号内积：<code>\langle a,b \rangle</code></li>
+<li>左尖括号：<code>\langle</code>；右尖 <code>\rangle</code></li>
+<li>向下取整括号 <code>\lfloor \rfloor</code></li>
+<li>向上取整 <code>\lceil \rceil</code></li>
+<li>上下界括号 <code>\llbracket x \rrbracket</code></li>
+</ol></div><div class="container-fBOrXO"><h2 class="container-KCOKpE">十四、箭头、几何符号（236–245）</h2></div><div class="container-fBOrXO"><ol class="container-RLBpOb" start="236">
+<li>右单箭头：<code>$\rightarrow$</code></li>
+<li>长右箭头映射：<code>$\longrightarrow$</code></li>
+<li>左箭头：<code>$\leftarrow$</code>；长左 <code>$\longleftarrow$</code></li>
+<li>双向箭头：<code>$\leftrightarrow$</code>；长双向 <code>$\longleftrightarrow$</code></li>
+<li>推出粗箭头：<code>$\Rightarrow$</code>；等价 <code>$\Leftrightarrow$</code></li>
+<li>映射函数箭头：<code>$\mapsto$</code></li>
+<li>几何平行：<code>$\parallel$</code>；垂直 <code>$\perp$</code></li>
+<li>三角形符号：<code>$\triangle$</code>；角符号 <code>$\angle$</code></li>
+<li>直角标记：<code>$\rightangle$</code>；圆弧 <code>$\frown$</code></li>
+<li>无穷符号：<code>$\infty$</code></li>
+</ol></div><div class="container-fBOrXO"><h2 class="container-KCOKpE">十五、杂项实用数学命令（246–250）</h2></div><div class="container-fBOrXO"><ol class="container-RLBpOb" start="246">
+<li>自定义算子：<code>\operatorname{自定义名称}</code></li>
+<li>公式空格：<code>\,</code> 小间距、<code>\;</code> 大间距、<code>\quad</code> 1em 空格</li>
+<li>负空格收紧公式：<code>\!</code></li>
+<li>公式文字嵌入：<code>\text{文字}</code>（amsmath）</li>
+<li>多行公式编号重置：<code>\numberwithin{equation}{section}</code></li>
+</ol></div><hr><div class="container-fBOrXO"><h3 class="container-KCOKpE">配套依赖包说明（必备）</h3></div><div class="container-fBOrXO"><div class="code-block-element-R6c8c0 light custom-code-block-container--latex hide-indicator custom-code-block-container"><div class="code-area-yxsM36 code-area" dir="ltr"><div class="header-wrapper-Mbk8s6" data-copy-ignore="true"><div class="header-IAeXdE"><div class="title-TXcgFG clickable-cKrA4B" tabindex="0" aria-describedby="m69jrhn" data-popupid="m69jrhn"><div class="text-OkYU_0">latex</div><div class="icon-UKNQeW"><span role="img" class="semi-icon semi-icon-default text-12"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path fill="currentColor" d="M21.707 17.293a1 1 0 0 1-1.414 0L12 9l-8.293 8.293a1 1 0 0 1-1.414-1.414l8.293-8.293a2 2 0 0 1 2.828 0l8.293 8.293a1 1 0 0 1 0 1.414"></path></svg></span></div></div><div class="action-ysQCxz"><div class="hoverable-kRHiX2" tabindex="0" aria-describedby="6os9hxj" data-popupid="6os9hxj"><span role="img" class="semi-icon semi-icon-default text-14"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M21 3.5V17a2 2 0 0 1-2 2h-2v-2h2V3.5H9v2h5.857c1.184 0 2.143.895 2.143 2v13c0 1.105-.96 2-2.143 2H5.143C3.959 22.5 3 21.605 3 20.5v-13c0-1.105.96-2 2.143-2H7v-2a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2m-6.143 4H5.143v13h9.714z" clip-rule="evenodd"></path></svg></span></div><div class="hoverable-kRHiX2" tabindex="0" aria-describedby="ezbk3yt" data-popupid="ezbk3yt"><span role="img" class="semi-icon semi-icon-default text-14"><svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="none" viewBox="0 0 24 24"><path fill="currentColor" d="M22 3v7a1 1 0 1 1-2 0V4h-6a1 1 0 1 1 0-2h7a1 1 0 0 1 1 1M11.005 21a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7a1 1 0 0 1 2.002 0v6h6.003a1 1 0 0 1 1 1"></path></svg></span></div></div></div></div><div class="content-y8qlFa code-content light-scrollbar-FFk5j5"><pre class="container-S2LAkl language-latex"><code class="language-latex"><span class="token function selector">\usepackage</span><span class="token punctuation">{</span><span class="token keyword">amsmath</span><span class="token punctuation">}</span>    <span class="token comment">% 核心数学公式、align、cases、算子</span>
+<span class="token function selector">\usepackage</span><span class="token punctuation">{</span><span class="token keyword">amssymb</span><span class="token punctuation">}</span>    <span class="token comment">% 黑板粗体、空集、额外符号</span>
+<span class="token function selector">\usepackage</span><span class="token punctuation">{</span><span class="token keyword">amsthm</span><span class="token punctuation">}</span>     <span class="token comment">% 定理、引理、证明环境</span>
+</code></pre></div><div class="mask-wrapper-ujeSdZ" style="opacity: 0;"><div class="mask-lrkkzM"></div></div></div></div></div></div>
+
+</body>
+</html>

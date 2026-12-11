@@ -21,7 +21,8 @@ export interface Settings {
   sampleRunner: string;
   practiceMinutes: number;
   compiler: string;
-  std: string;
+  /** 编译参数（原样拼在源码前，默认 -O2 -pipe；不再强制 -std=） */
+  compileArgs: string;
   timeLimit: number;
   stressTimes: number;
   vjudgeCookie: string;
@@ -49,7 +50,7 @@ export function settings(): Settings {
     sampleRunner: String(cfg.get('sampleRunner') || '').trim(),
     practiceMinutes: Number(cfg.get('practiceMinutes') || 300),
     compiler: String(cfg.get('compiler') || 'g++').trim(),
-    std: String(cfg.get('std') || 'c++17').trim(),
+    compileArgs: String(cfg.get('compileArgs') ?? '-O2 -pipe').trim(),
     timeLimit: Number(cfg.get('timeLimit') || 5),
     stressTimes: Number(cfg.get('stressTimes') || 200),
     vjudgeCookie: String(cfg.get('vjudgeCookie') || '').trim(),

@@ -44,9 +44,11 @@ const STYLE = `
   #gate-tip { margin-top: 8px; font-size: 12px; color: #b3261e; }
   /* 详情页自己的操作条：查看代码 / 作废 / 删除，不用再弹选择框 */
   .actions { display: flex; align-items: center; gap: 8px; margin: 14px 0 6px; flex-wrap: wrap; }
-  .actions button { font: inherit; font-size: 12.5px; padding: 4px 12px; cursor: pointer; border: 1px solid #ccc; border-radius: 4px; background: #fff; }
+  .actions button { font: inherit; font-size: 12.5px; padding: 4px 12px; cursor: pointer; border: 1px solid #ccc; border-radius: 4px; background: #fff; color: #222; }
   .actions button.primary { border-color: #1678c2; background: #1678c2; color: #fff; }
-  .actions button.danger { border-color: #db2828; color: #db2828; }
+  /* 作废按钮以前和背景糊在一起：给个实色底，暗色主题下也看得见 */
+  .actions button.danger { border-color: #db2828; background: #ffecec; color: #b3261e; }
+  .actions button.danger:hover { background: #db2828; color: #fff; }
   .actions button:disabled { opacity: .6; cursor: default; }
   #action-tip { font-size: 12px; color: #555; }`;
 
