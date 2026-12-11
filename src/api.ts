@@ -1009,19 +1009,43 @@ const VJ_SECTION_NAMES: Record<string, string> = {
   interaction: '交互', samples: '样例',
 };
 
+/**
+ * 从页面里抠出 JSON。
+ * vjudge 不同版本把数据放在 <textarea name="dataJson">、<textarea id="data-json-container">
+ * 或 class 里，之前只按单一属性匹配，属性顺序一变就全空 → 题面直接取不到。
+ */
 function vjudgeJsonTextarea(html: string, name?: string, cls?: string): Record<string, unknown> | null {
-  const pattern = name
-    ? new RegExp(`<textarea[^>]*name="${name}"[^>]*>([\\s\\S]*?)</textarea>`)
-    : new RegExp(`<textarea[^>]*class="[^"]*${cls}[^"]*"[^>]*>([\\s\\S]*?)</textarea>`);
-  const match = pattern.exec(html);
-  if (!match) {
-    return null;
+  const trimmed = html.trim();
+  if (trimmed.startsWith('{')) {
+    try {
+      return JSON.parse(trimmed) as Record<string, unknown>;
+    } catch {
+      // 不是裸 JSON，继续按 HTML 处理
+    }
   }
-  try {
-    return JSON.parse(decodeEntities(match[1]));
-  } catch {
-    return null;
+  const blocks: Array<{ open: string; body: string }> = [];
+  const re = /<textarea\b([^>]*)>([\s\S]*?)<\/textarea>/gi;
+  let match: RegExpExecArray | null;
+  while ((match = re.exec(html))) {
+    blocks.push({ open: match[1], body: match[2] });
   }
+  const wantName = name ? new RegExp(`(?:name|id)\\s*=\\s*["']?${name}`, 'i') : undefined;
+  const wantCls = cls ? new RegExp(`(?:class|id)\\s*=\\s*["'][^"']*${cls}`, 'i') : undefined;
+  const ordered = [
+    ...blocks.filter((block) => (wantName && wantName.test(block.open)) || (wantCls && wantCls.test(block.open))),
+    ...blocks.filter((block) => !((wantName && wantName.test(block.open)) || (wantCls && wantCls.test(block.open)))),
+  ];
+  for (const block of ordered) {
+    try {
+      const data = JSON.parse(decodeEntities(block.body));
+      if (data && typeof data === 'object') {
+        return data as Record<string, unknown>;
+      }
+    } catch {
+      // 不是 JSON 的 textarea（比如普通文本域）跳过
+    }
+  }
+  return null;
 }
 
 export interface ProblemHintSummary {
@@ -1152,7 +1176,10 @@ export async function fetchVjudgeProblem(oj: string, prob: string, cookie?: stri
   const url = vjudgeUrl(oj, prob);
   const headers: Record<string, string> = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    'Accept': 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8',
     'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
+    'Referer': url,
+    'Origin': VJ_BASE,
   };
   if (cookie) {
     headers.Cookie = cookie.trim();
@@ -1163,12 +1190,15 @@ export async function fetchVjudgeProblem(oj: string, prob: string, cookie?: stri
     throw new Error(`vjudge 上没有这道题：${key}`);
   }
   // vjudge 现在要求登录才能看题面：匿名访问会被 303 到 /?login=1
-  if (/[?&]login=1/.test(page.url || '') || !/dataJson/.test(page.text)) {
-    throw new Error('vjudge 需要登录才能看题面：请从浏览器复制 JSESSIONID，执行「7FA4: 设置 vjudge Cookie」后重试');
+  if (/[?&]login=1/.test(page.url || '')) {
+    throw new Error(`vjudge 要求登录：请从浏览器复制 JSESSIONID，执行「7FA4: 设置 vjudge Cookie」后重试（HTTP ${page.status}）`);
   }
   const info = vjudgeJsonTextarea(page.text, 'dataJson');
   if (!info) {
-    throw new Error('vjudge 页面没有题目数据，Cookie 可能已失效（请重新设置 vjudge Cookie）');
+    if (!/dataJson|data-json|descBriefs/.test(page.text)) {
+      throw new Error(`vjudge 返回的不是题目页（HTTP ${page.status}，${page.text.length} 字符）：Cookie 可能失效或该题需要登录`);
+    }
+    throw new Error(`vjudge 页面里的题目数据解析失败（HTTP ${page.status}，${page.text.length} 字符），请把这条信息发给我`);
   }
   if (info.hasStatementAccess === false) {
     throw new Error('当前 vjudge 账号无权查看这道题的题面');

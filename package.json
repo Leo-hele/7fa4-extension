@@ -2,7 +2,7 @@
   "name": "7fa4-oj",
   "displayName": "7FA4 OJ",
   "description": "在 VS Code 里完成 7FA4 OJ 的登录、看题、拉题面、本地评测、对拍与提交",
-  "version": "2.4.37",
+  "version": "2.4.38",
   "publisher": "7fa4",
   "license": "MIT",
   "repository": {
