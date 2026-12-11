@@ -65,6 +65,18 @@ function sanitizeHtmlLine(raw: string): string {
 /** `$$..$$` / `\[..\]` 是行间公式，`$..$` / `\(..\)` 是行内公式；结束的 `$` 后面不能紧跟数字（避免误吞价格）。 */
 const MATH_RE = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^\s$][^$\n]*?)\$(?!\d)/g;
 
+/**
+ * 站点（MathJax）容忍但 KaTeX 会报错的写法，统一补成安全形式：
+ * `s_\min` / `a^\max` / `_\le` 这类「上下标直接跟命令」要加花括号，
+ * 否则 KaTeX 只把 `\min` 当单 token，渲染成红色原文（题 72806 就是这种）。
+ */
+function normalizeTex(tex: string): string {
+  return tex
+    .replace(/([_^])\s*(\\[A-Za-z]+)/g, '$1{$2}')
+    // 有的题把 min/max 写成 \operatorname{min}，KaTeX 里换成内置命令更保险
+    .replace(/\\operatorname\*?\{(min|max|lim|arg)\}/g, '\\$1');
+}
+
 function renderInline(text: string): string {
   const stash: string[] = [];
   const keep = (html: string) => `@@PH${stash.push(html) - 1}@@`;
@@ -84,7 +96,7 @@ function renderInline(text: string): string {
   });
   // 3) 公式
   out = out.replace(MATH_RE, (whole: string, d1?: string, d2?: string, i1?: string, i2?: string) => {
-    const tex = (d1 ?? d2 ?? i1 ?? i2 ?? '').trim();
+    const tex = normalizeTex((d1 ?? d2 ?? i1 ?? i2 ?? '').trim());
     if (!tex) {
       return whole;
     }

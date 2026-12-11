@@ -3,6 +3,7 @@ import {
   CommandDeps, cmdCheckUpdate, cmdClearSubmissionFilter, cmdDoctor, cmdEditTemplate,
   cmdHelp, cmdListProblems, cmdLoadMoreSubmissions, cmdLoginWithCookie,
   cmdDeleteLocalProblem, cmdLeaveSeat, cmdLogout, cmdOpenProblem, cmdOpenSettings, cmdOpenSubmission, cmdOpenUserPage,
+  cmdFeedback,
   cmdHttpRequest,
   cmdSetCompileArgs,
   cmdPracticeTimer, cmdProblemHelp, cmdOpenLesson, cmdPull, cmdRefreshProblems, cmdRefreshSubmissions, cmdEditSample, cmdRunOneSample, cmdRunSamples,
@@ -235,6 +236,7 @@ async function activateInner(context: vscode.ExtensionContext, output: MirrorOut
   register('sevenfa4.notifications', () => cmdNotifications(deps));
   register('sevenfa4.http', () => cmdHttpRequest(deps));
   register('sevenfa4.compileArgs', () => cmdSetCompileArgs(deps));
+  register('sevenfa4.feedback', () => cmdFeedback(deps));
   // 每个页面单独开成 VS Code 标签页
   register('sevenfa4.hubProblem', () => cmdOpenHub(deps, output, undefined, 'problem'));
   register('sevenfa4.hubSubmissions', () => cmdOpenHub(deps, output, 'filter', 'filter'));

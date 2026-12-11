@@ -1974,6 +1974,57 @@ function findStressFile(folder: string, kind: 'brute' | 'gen', exclude: string[]
   return undefined;
 }
 
+/** 意见箱：读 feedback.jsonl，勾选已处理的从文件里删掉。 */
+export async function cmdFeedback(deps: CommandDeps): Promise<void> {
+  const cfg = vscode.workspace.getConfiguration('sevenfa4');
+  let file = String(cfg.get('feedbackFile') || '').trim();
+  if (!file) {
+    const guess = process.platform === 'win32' ? 'F:\\share\\feedback.jsonl' : '';
+    if (guess && fs.existsSync(guess)) {
+      file = guess;
+    }
+  }
+  if (!file || !fs.existsSync(file)) {
+    const picked = await vscode.window.showOpenDialog({
+      filters: { 'feedback.jsonl': ['jsonl', 'json'] },
+      openLabel: '选择 feedback.jsonl',
+    });
+    if (!picked?.length) {
+      vscode.window.showWarningMessage('没找到意见文件，可在设置 sevenfa4.feedbackFile 里指定路径。');
+      return;
+    }
+    file = picked[0].fsPath;
+    await cfg.update('feedbackFile', file, vscode.ConfigurationTarget.Global);
+  }
+  const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/).filter((line) => line.trim());
+  if (!lines.length) {
+    vscode.window.showInformationMessage('意见箱是空的。');
+    return;
+  }
+  const items = lines.map((line) => {
+    try {
+      const item = JSON.parse(line) as { time?: string; text?: string };
+      return { label: String(item.text || line).slice(0, 120), description: String(item.time || ''), line };
+    } catch {
+      return { label: line.slice(0, 120), description: '', line };
+    }
+  });
+  const picked = await vscode.window.showQuickPick(items, {
+    canPickMany: true,
+    placeHolder: `勾选已处理完的意见（共 ${lines.length} 条），确定后从文件里删掉`,
+    matchOnDescription: true,
+    ignoreFocusOut: true,
+  });
+  if (!picked?.length) {
+    return;
+  }
+  const drop = new Set(picked.map((item) => item.line));
+  const left = lines.filter((line) => !drop.has(line));
+  fs.writeFileSync(file, left.length ? `${left.join('\n')}\n` : '', 'utf8');
+  log(deps, `[意见箱] 删除 ${picked.length} 条，剩 ${left.length} 条（${file}）`);
+  vscode.window.showInformationMessage(`已删除 ${picked.length} 条已处理意见，还剩 ${left.length} 条。`);
+}
+
 /** 设置编译参数（不再有固定 -std=）。 */
 export async function cmdSetCompileArgs(deps: CommandDeps): Promise<void> {
   const cfg = vscode.workspace.getConfiguration('sevenfa4');
